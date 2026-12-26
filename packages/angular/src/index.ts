@@ -1,0 +1,93 @@
+import { isPlatformBrowser } from '@angular/common';
+import {
+  booleanAttribute, Directive, ElementRef, forwardRef, inject, input, numberAttribute,
+  type OnChanges, type OnDestroy, PLATFORM_ID, Renderer2,
+} from '@angular/core';
+import {
+  type AbstractControl, type ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR,
+  type ValidationErrors, type Validator,
+} from '@angular/forms';
+import {
+  attachInput, cleanValue, formatValue, isValidValue,
+  type FieldOptions, type FieldType, type InputField,
+} from '@mizanui/inputs';
+
+/**
+ * Makes a text input safe for phone, email, IBAN, amount or one-time-code values in any
+ * page direction. The form control holds the clean value.
+ */
+@Directive({
+  selector: 'input[mizInput]',
+  exportAs: 'mizInput',
+  host: { '(input)': 'onInput()', '(blur)': 'onTouched()' },
+  providers: [
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => MizInput), multi: true },
+    { provide: NG_VALIDATORS, useExisting: forwardRef(() => MizInput), multi: true },
+  ],
+})
+export class MizInput implements ControlValueAccessor, Validator, OnChanges, OnDestroy {
+  readonly mizInput = input.required<FieldType>();
+  /** Amount: most digits allowed after the decimal point. */
+  readonly decimals = input(2, { transform: (value: unknown) => numberAttribute(value, 2) });
+  /** Amount: allow values below zero. */
+  readonly allowNegative = input(false, { transform: booleanAttribute });
+  /** One-time code: number of digits. */
+  readonly codeLength = input(6, { transform: (value: unknown) => numberAttribute(value, 6) });
+
+  private readonly element = inject<ElementRef<HTMLInputElement>>(ElementRef).nativeElement;
+  private readonly renderer = inject(Renderer2);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private field: InputField | null = null;
+  private emit: (value: string) => void = () => {};
+  private revalidate: () => void = () => {};
+  protected onTouched: () => void = () => {};
+
+  ngOnChanges(): void {
+    this.field?.destroy();
+    this.field = this.isBrowser ? attachInput(this.element, this.options()) : null;
+    this.revalidate();
+  }
+
+  ngOnDestroy(): void {
+    this.field?.destroy();
+  }
+
+  protected onInput(): void {
+    this.emit(cleanValue(this.element.value, this.options()));
+  }
+
+  writeValue(value: unknown): void {
+    const text = value === null || value === undefined ? '' : String(value);
+    this.renderer.setProperty(this.element, 'value', formatValue(text, this.options()));
+  }
+
+  registerOnChange(emit: (value: string) => void): void {
+    this.emit = emit;
+  }
+
+  registerOnTouched(touched: () => void): void {
+    this.onTouched = touched;
+  }
+
+  setDisabledState(disabled: boolean): void {
+    this.renderer.setProperty(this.element, 'disabled', disabled);
+  }
+
+  validate(control: AbstractControl): ValidationErrors | null {
+    const value = control.value === null || control.value === undefined ? '' : String(control.value);
+    return !value || isValidValue(value, this.options()) ? null : { mizInput: { type: this.mizInput() } };
+  }
+
+  registerOnValidatorChange(revalidate: () => void): void {
+    this.revalidate = revalidate;
+  }
+
+  private options(): FieldOptions {
+    return {
+      type: this.mizInput(),
+      decimals: this.decimals(),
+      allowNegative: this.allowNegative(),
+      length: this.codeLength(),
+    };
+  }
+}

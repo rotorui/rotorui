@@ -1,0 +1,51 @@
+{
+  "name": "@mizanui/inputs",
+  "version": "0.1.0-beta.0",
+  "description": "Phone, email, IBAN, amount and one-time-code inputs that work in right-to-left and left-to-right pages.",
+  "keywords": [
+    "rtl",
+    "bidi",
+    "arabic",
+    "urdu",
+    "persian",
+    "hebrew",
+    "input",
+    "mask",
+    "iban",
+    "phone"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./bundle": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/bundle.min.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "tag": "beta"
+  },
+  "dependencies": {
+    "@maskito/core": "^5.7.0",
+    "@maskito/kit": "^5.7.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mizanui/mizanui.git",
+    "directory": "packages/inputs"
+  },
+  "homepage": "https://mizanui.github.io/mizanui/",
+  "bugs": {
+    "url": "https://github.com/mizanui/mizanui/issues"
+  }
+}

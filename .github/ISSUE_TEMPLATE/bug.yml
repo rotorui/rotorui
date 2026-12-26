@@ -1,0 +1,15 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened, description: Include what you typed and what you expected. }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Page direction and language, placeholder: rtl, Arabic }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Browser, device and package version }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Link to a small example }

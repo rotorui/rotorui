@@ -4,7 +4,7 @@ Updated 26 December 2026.
 
 ## Done
 
-- `@rotorui/inputs` and `@rotorui/angular` 0.1.0-beta.0, built but not on npm yet.
+- `@rotorui/inputs` and `@rotorui/angular` 0.1.0-beta.0, published on npm.
 - Public GitHub repo with automatic tests and a live demo.
 - Demo page in Arabic, Urdu and English.
 - 25 unit tests pass. Browser tests: Chrome 38 of 38; Firefox and WebKit 37 each, with the drop
@@ -21,10 +21,8 @@ Updated 26 December 2026.
 
 ## Next
 
-1. Publish the beta to npm, with the owner's approval. The `rotorui` npm organisation exists; the
-   owner's npm account needs two-factor authentication.
-2. Connect the GitHub repo as npm's trusted publisher, so later releases need no stored token.
-3. Start `rotorcss`, the CSS layer.
+1. Connect the GitHub repo as npm's trusted publisher, so later releases need no stored token.
+2. Start `rotorcss`, the CSS layer.
 
 ## Before a stable release
 

@@ -5,12 +5,24 @@ reads the same in both directions, and so should your interface.
 
 [Live demo](https://rotorui.github.io/rotorui/)
 
-> Early beta. Not on npm yet.
+> Early beta: the API may still change.
 
 | Package | What it does |
 |---|---|
 | [`@rotorui/inputs`](packages/inputs) | Phone, email, IBAN, amount and one-time-code inputs for any framework |
 | [`@rotorui/angular`](packages/angular) | Angular directive for the same inputs |
+
+## Install
+
+```sh
+npm install @rotorui/inputs@beta
+```
+
+For Angular 22:
+
+```sh
+npm install @rotorui/angular@beta
+```
 
 ## Development
 

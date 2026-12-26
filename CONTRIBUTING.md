@@ -12,3 +12,12 @@ after `npx playwright install firefox webkit`.
 
 Be respectful and assume good intent. Maintainers may remove abusive comments.
 Contributions are released under the MIT licence.
+
+## Releasing (maintainers)
+
+1. Run `node scripts/version.mjs 0.2.0`, then `npm install`, and update `CHANGELOG.md`.
+2. Commit, and wait for CI to pass.
+3. Push the tag: `git tag v0.2.0`, then `git push origin v0.2.0`.
+4. GitHub tests both packages and holds them on npm. Approve `@rotorui/inputs` first, then
+   `@rotorui/angular`, with two-factor authentication.
+5. Publish the draft release on GitHub.

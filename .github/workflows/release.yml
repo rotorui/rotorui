@@ -1,0 +1,38 @@
+name: Release
+on:
+  push: { tags: ['v*'] }
+permissions: { contents: read }
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: node scripts/version.mjs --check "$GITHUB_REF_NAME"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chrome firefox webkit
+      - run: npm run test:browser
+      - run: mkdir pack && npm pack --pack-destination pack -w @rotorui/inputs -w @rotorui/angular
+      - uses: actions/upload-artifact@v7
+        with: { name: packages, path: pack }
+  # Holds both packages on npm. A maintainer approves them there with two-factor authentication.
+  stage:
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions: { id-token: write, contents: write }
+    steps:
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, registry-url: 'https://registry.npmjs.org' }
+      - uses: actions/download-artifact@v8
+        with: { name: packages, path: pack }
+      - run: |
+          case "$GITHUB_REF_NAME" in *-*) tag=beta ;; *) tag=latest ;; esac
+          version=${GITHUB_REF_NAME#v}
+          npm stage publish "./pack/rotorui-inputs-$version.tgz" --tag "$tag" --access public
+          npm stage publish "./pack/rotorui-angular-$version.tgz" --tag "$tag" --access public
+      - run: gh release create "$GITHUB_REF_NAME" --draft --verify-tag --generate-notes -R "$GITHUB_REPOSITORY"
+        env: { GH_TOKEN: '${{ github.token }}' }

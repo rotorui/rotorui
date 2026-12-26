@@ -1,6 +1,6 @@
 # Inputs package: v0.1 spec
 
-Packages: `@mizanui/inputs` and `@mizanui/angular`. Status: built locally, not published.
+Packages: `@rotorui/inputs` and `@rotorui/angular`. Status: built locally, not published.
 
 ## Problem
 

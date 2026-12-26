@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MizanUI inputs</title>
+<title>RotorUI inputs</title>
 <meta name="description" content="Phone, email, IBAN, amount and one-time-code inputs that work in right-to-left and left-to-right pages.">
 <link rel="icon" href="data:,">
 <style>
@@ -36,7 +36,7 @@ pre{margin:0;overflow-x:auto;font:.9rem/1.6 Consolas,monospace;text-align:left}
 </head>
 <body>
 <header>
-  <span class="brand" dir="ltr">MizanUI inputs</span>
+  <span class="brand" dir="ltr">RotorUI inputs</span>
   <div class="langs" role="group" aria-label="Language">
     <button type="button" data-lang="ar" lang="ar">العربية</button>
     <button type="button" data-lang="ur" lang="ur">اردو</button>
@@ -59,19 +59,19 @@ pre{margin:0;overflow-x:auto;font:.9rem/1.6 Consolas,monospace;text-align:left}
   </section>
   <section>
     <h2 data-t="use"></h2>
-    <pre dir="ltr" tabindex="0" role="region" aria-label="Code"><code>import { attachInput } from '@mizanui/inputs';
+    <pre dir="ltr" tabindex="0" role="region" aria-label="Code"><code>import { attachInput } from '@rotorui/inputs';
 
 const field = attachInput(input, { type: 'iban' });
 field.value; // SA0380000000608010167519</code></pre>
   </section>
 </main>
 <script type="module">
-import { attachInput } from './dist/mizanui-inputs.js';
+import { attachInput } from './dist/rotorui-inputs.js';
 
 const text = {
-  ar: { title: 'حقول إدخال تعمل في الاتجاهين', lead: 'اكتب بالأرقام العربية أو الفارسية أو اللاتينية. يبقى النص مرتبًا، وتحصل على قيمة نظيفة.', compare: 'رقم الهاتف في صفحة عربية', plain: 'حقل عادي', smart: 'حقل MizanUI', try: 'جرّب الحقول', use: 'الاستخدام', value: 'القيمة:', phone: 'رقم الجوال', email: 'البريد الإلكتروني', iban: 'رقم الآيبان', amount: 'المبلغ', otp: 'رمز التحقق', error: 'تحقق من هذه القيمة.' },
-  ur: { title: 'ایسے خانے جو دونوں سمتوں میں درست چلیں', lead: 'اردو، عربی یا انگریزی ہندسوں میں لکھیں۔ متن ترتیب میں رہتا ہے اور صاف قدر ملتی ہے۔', compare: 'اردو صفحے میں فون نمبر', plain: 'عام خانہ', smart: 'MizanUI خانہ', try: 'خود آزمائیں', use: 'استعمال', value: 'قدر:', phone: 'موبائل نمبر', email: 'ای میل', iban: 'آئی بین', amount: 'رقم', otp: 'تصدیقی کوڈ', error: 'یہ قدر دوبارہ دیکھیں۔' },
-  en: { title: 'Inputs that work in both directions', lead: 'Type with Arabic, Urdu or Latin digits. The text stays in order and you get a clean value.', compare: 'A phone number in this page', plain: 'Plain input', smart: 'MizanUI input', try: 'Try the fields', use: 'Usage', value: 'Value:', phone: 'Mobile number', email: 'Email', iban: 'IBAN', amount: 'Amount', otp: 'One-time code', error: 'Check this value.' },
+  ar: { title: 'حقول إدخال تعمل في الاتجاهين', lead: 'اكتب بالأرقام العربية أو الفارسية أو اللاتينية. يبقى النص مرتبًا، وتحصل على قيمة نظيفة.', compare: 'رقم الهاتف في صفحة عربية', plain: 'حقل عادي', smart: 'حقل RotorUI', try: 'جرّب الحقول', use: 'الاستخدام', value: 'القيمة:', phone: 'رقم الجوال', email: 'البريد الإلكتروني', iban: 'رقم الآيبان', amount: 'المبلغ', otp: 'رمز التحقق', error: 'تحقق من هذه القيمة.' },
+  ur: { title: 'ایسے خانے جو دونوں سمتوں میں درست چلیں', lead: 'اردو، عربی یا انگریزی ہندسوں میں لکھیں۔ متن ترتیب میں رہتا ہے اور صاف قدر ملتی ہے۔', compare: 'اردو صفحے میں فون نمبر', plain: 'عام خانہ', smart: 'RotorUI خانہ', try: 'خود آزمائیں', use: 'استعمال', value: 'قدر:', phone: 'موبائل نمبر', email: 'ای میل', iban: 'آئی بین', amount: 'رقم', otp: 'تصدیقی کوڈ', error: 'یہ قدر دوبارہ دیکھیں۔' },
+  en: { title: 'Inputs that work in both directions', lead: 'Type with Arabic, Urdu or Latin digits. The text stays in order and you get a clean value.', compare: 'A phone number in this page', plain: 'Plain input', smart: 'RotorUI input', try: 'Try the fields', use: 'Usage', value: 'Value:', phone: 'Mobile number', email: 'Email', iban: 'IBAN', amount: 'Amount', otp: 'One-time code', error: 'Check this value.' },
 };
 const examples = { phone: '+٩٦٦٥٠١٢٣٤٥٦٧', email: 'name@example.com', iban: 'SA0380000000608010167519', amount: '١٢٣٤٥٫٥', otp: '' };
 let lang = 'ar';

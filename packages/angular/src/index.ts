@@ -10,23 +10,23 @@ import {
 import {
   attachInput, cleanValue, formatValue, isValidValue,
   type FieldOptions, type FieldType, type InputField,
-} from '@mizanui/inputs';
+} from '@rotorui/inputs';
 
 /**
  * Makes a text input safe for phone, email, IBAN, amount or one-time-code values in any
  * page direction. The form control holds the clean value.
  */
 @Directive({
-  selector: 'input[mizInput]',
-  exportAs: 'mizInput',
+  selector: 'input[rotorInput]',
+  exportAs: 'rotorInput',
   host: { '(input)': 'onInput()', '(blur)': 'onTouched()' },
   providers: [
-    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => MizInput), multi: true },
-    { provide: NG_VALIDATORS, useExisting: forwardRef(() => MizInput), multi: true },
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RotorInput), multi: true },
+    { provide: NG_VALIDATORS, useExisting: forwardRef(() => RotorInput), multi: true },
   ],
 })
-export class MizInput implements ControlValueAccessor, Validator, OnChanges, OnDestroy {
-  readonly mizInput = input.required<FieldType>();
+export class RotorInput implements ControlValueAccessor, Validator, OnChanges, OnDestroy {
+  readonly rotorInput = input.required<FieldType>();
   /** Amount: most digits allowed after the decimal point. */
   readonly decimals = input(2, { transform: (value: unknown) => numberAttribute(value, 2) });
   /** Amount: allow values below zero. */
@@ -75,7 +75,7 @@ export class MizInput implements ControlValueAccessor, Validator, OnChanges, OnD
 
   validate(control: AbstractControl): ValidationErrors | null {
     const value = control.value === null || control.value === undefined ? '' : String(control.value);
-    return !value || isValidValue(value, this.options()) ? null : { mizInput: { type: this.mizInput() } };
+    return !value || isValidValue(value, this.options()) ? null : { rotorInput: { type: this.rotorInput() } };
   }
 
   registerOnValidatorChange(revalidate: () => void): void {
@@ -84,7 +84,7 @@ export class MizInput implements ControlValueAccessor, Validator, OnChanges, OnD
 
   private options(): FieldOptions {
     return {
-      type: this.mizInput(),
+      type: this.rotorInput(),
       decimals: this.decimals(),
       allowNegative: this.allowNegative(),
       length: this.codeLength(),

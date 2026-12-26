@@ -4,7 +4,7 @@ async function mount(page: Page, html: string, type: string, options = {}): Prom
   await page.goto('/');
   await page.setContent(html);
   await page.evaluate(async ([type, options]) => {
-    const { attachInput } = await import(new URL('/dist/mizanui-inputs.js', location.href).href);
+    const { attachInput } = await import(new URL('/dist/rotorui-inputs.js', location.href).href);
     const field = attachInput(document.querySelector('#field'), { type, ...(options as object) });
     Object.assign(window, { field });
   }, [type, options] as const);

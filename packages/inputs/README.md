@@ -1,4 +1,4 @@
-# @mizanui/inputs
+# @rotorui/inputs
 
 Phone, email, IBAN, amount and one-time-code inputs that work in right-to-left and
 left-to-right pages. Works with any framework, or none.
@@ -9,11 +9,11 @@ left-to-right pages. Works with any framework, or none.
 - About 9 KB gzipped, including [Maskito](https://maskito.dev), which handles the masking.
 
 ```sh
-npm install @mizanui/inputs@beta
+npm install @rotorui/inputs@beta
 ```
 
 ```js
-import { attachInput } from '@mizanui/inputs';
+import { attachInput } from '@rotorui/inputs';
 
 const input = document.querySelector('#iban');
 const field = attachInput(input, { type: 'iban' });

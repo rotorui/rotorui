@@ -1,5 +1,5 @@
 {
-  "name": "@mizanui/inputs",
+  "name": "@rotorui/inputs",
   "version": "0.1.0-beta.0",
   "description": "Phone, email, IBAN, amount and one-time-code inputs that work in right-to-left and left-to-right pages.",
   "keywords": [
@@ -41,11 +41,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mizanui/mizanui.git",
+    "url": "git+https://github.com/rotorui/rotorui.git",
     "directory": "packages/inputs"
   },
-  "homepage": "https://mizanui.github.io/mizanui/",
+  "homepage": "https://rotorui.github.io/rotorui/",
   "bugs": {
-    "url": "https://github.com/mizanui/mizanui/issues"
+    "url": "https://github.com/rotorui/rotorui/issues"
   }
 }

@@ -2,12 +2,12 @@ import '@angular/compiler';
 import { Component, provideZonelessChangeDetection } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { MizInput } from '@mizanui/angular';
+import { RotorInput } from '@rotorui/angular';
 
 @Component({
   selector: 'app-root',
-  imports: [ReactiveFormsModule, MizInput],
-  template: `<input id="iban" mizInput="iban" [formControl]="iban"><input id="amount" mizInput="amount" decimals="3" [formControl]="amount">`,
+  imports: [ReactiveFormsModule, RotorInput],
+  template: `<input id="iban" rotorInput="iban" [formControl]="iban"><input id="amount" rotorInput="amount" decimals="3" [formControl]="amount">`,
 })
 class App {
   iban = new FormControl('SA0380000000608010167519');

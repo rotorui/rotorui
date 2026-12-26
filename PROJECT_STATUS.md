@@ -4,12 +4,12 @@ Updated 26 December 2026.
 
 ## Done
 
-- `@mizanui/inputs` and `@mizanui/angular` 0.1.0-beta.0, built locally.
+- `@rotorui/inputs` and `@rotorui/angular` 0.1.0-beta.0, built but not on npm yet.
+- Public GitHub repo with automatic tests and a live demo.
 - Demo page in Arabic, Urdu and English.
 - 25 unit tests pass. Browser tests: Chrome 38 of 38; Firefox and WebKit 37 each, with the drop
   test skipped because it needs Chrome DevTools.
-- GitHub files: CI, Pages deployment, issue templates, contribution and security guides. CI has
-  not run yet.
+- GitHub files: CI, Pages deployment, issue templates, contribution and security guides.
 - Packed packages checked in clean projects: plain TypeScript runs; Angular compiles strictly.
 
 ## Not checked yet
@@ -21,11 +21,11 @@ Updated 26 December 2026.
 
 ## Next
 
-1. Create the public repo and turn on GitHub Pages. Needs the owner's login.
-2. Once CI passes, publish the beta to npm. Needs the owner's login and the `mizanui` organisation.
-3. Start `@mizanui/css`.
+1. Publish the beta to npm, with the owner's approval. The `rotorui` npm organisation exists; the
+   owner's npm account needs two-factor authentication.
+2. Connect the GitHub repo as npm's trusted publisher, so later releases need no stored token.
+3. Start `rotorcss`, the CSS layer.
 
-## Before release
+## Before a stable release
 
-- Trademark search for "MizanUI".
-- Create the `mizanui` organisation on npm and GitHub.
+- Trademark search for "RotorUI".

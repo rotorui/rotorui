@@ -18,7 +18,7 @@ test('Angular forms hold the clean value', async ({ page }) => {
   await page.keyboard.press('Backspace');
   await page.keyboard.insertText('٨');
   await page.locator('#amount').focus();
-  expect(await form('iban')).toEqual({ value: 'SA0380000000608010167518', valid: false, touched: true, errors: { mizInput: { type: 'iban' } } });
+  expect(await form('iban')).toEqual({ value: 'SA0380000000608010167518', valid: false, touched: true, errors: { rotorInput: { type: 'iban' } } });
 
   await page.keyboard.press('Control+a');
   for (const char of '٩٨٧٦٫١٢٣٤') await page.keyboard.insertText(char);

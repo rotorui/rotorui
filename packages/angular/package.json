@@ -1,7 +1,7 @@
 {
-  "name": "@mizanui/angular",
+  "name": "@rotorui/angular",
   "version": "0.1.0-beta.0",
-  "description": "Angular directive for MizanUI inputs, with support for Angular forms.",
+  "description": "Angular directive for RotorUI inputs, with support for Angular forms.",
   "keywords": [
     "angular",
     "rtl",
@@ -30,7 +30,7 @@
     "tag": "beta"
   },
   "dependencies": {
-    "@mizanui/inputs": "0.1.0-beta.0",
+    "@rotorui/inputs": "0.1.0-beta.0",
     "tslib": "^2.8.0"
   },
   "peerDependencies": {
@@ -40,11 +40,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mizanui/mizanui.git",
+    "url": "git+https://github.com/rotorui/rotorui.git",
     "directory": "packages/angular"
   },
-  "homepage": "https://mizanui.github.io/mizanui/",
+  "homepage": "https://rotorui.github.io/rotorui/",
   "bugs": {
-    "url": "https://github.com/mizanui/mizanui/issues"
+    "url": "https://github.com/rotorui/rotorui/issues"
   }
 }

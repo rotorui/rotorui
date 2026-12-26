@@ -11,12 +11,12 @@ const bundle = 'packages/inputs/dist/bundle.min.js';
 await build({
   entryPoints: ['packages/inputs/dist/index.js'], outfile: bundle,
   bundle: true, minify: true, format: 'esm', target: 'es2022', legalComments: 'none',
-  banner: { js: '/*! MizanUI inputs, MIT. Includes Maskito (Apache-2.0), https://github.com/taiga-family/maskito */' },
+  banner: { js: '/*! RotorUI inputs, MIT. Includes Maskito (Apache-2.0), https://github.com/taiga-family/maskito */' },
 });
 run('node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js', '-p', 'packages/angular/tsconfig.json');
 
 mkdirSync('demo/dist', { recursive: true });
-copyFileSync(bundle, 'demo/dist/mizanui-inputs.js');
+copyFileSync(bundle, 'demo/dist/rotorui-inputs.js');
 
 const size = gzipSync(readFileSync(bundle), { level: 9 }).length;
 console.log(`Bundle: ${size} bytes gzipped`);

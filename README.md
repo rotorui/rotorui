@@ -1,16 +1,16 @@
-# MizanUI
+# RotorUI
 
-UI building blocks that work equally well in right-to-left and left-to-right pages. *Mizan*
-(ميزان) means balance.
+UI building blocks that work equally well in right-to-left and left-to-right pages. "Rotor"
+reads the same in both directions, and so should your interface.
 
-[Live demo](https://mizanui.github.io/mizanui/)
+[Live demo](https://rotorui.github.io/rotorui/)
 
 > Early beta. Not on npm yet.
 
 | Package | What it does |
 |---|---|
-| [`@mizanui/inputs`](packages/inputs) | Phone, email, IBAN, amount and one-time-code inputs for any framework |
-| [`@mizanui/angular`](packages/angular) | Angular directive for the same inputs |
+| [`@rotorui/inputs`](packages/inputs) | Phone, email, IBAN, amount and one-time-code inputs for any framework |
+| [`@rotorui/angular`](packages/angular) | Angular directive for the same inputs |
 
 ## Development
 

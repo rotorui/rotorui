@@ -4,5 +4,5 @@
 
 First beta.
 
-- `@mizanui/inputs`: phone, email, IBAN, amount and one-time-code fields.
-- `@mizanui/angular`: directive for the same fields, with Angular forms support.
+- `@rotorui/inputs`: phone, email, IBAN, amount and one-time-code fields.
+- `@rotorui/angular`: directive for the same fields, with Angular forms support.

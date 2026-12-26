@@ -11,7 +11,7 @@ export interface InputField {
   destroy(): void;
 }
 
-const MARKER = 'data-mizan-input';
+const MARKER = 'data-rotor-input';
 
 // The value reads left to right, but sits on the side the surrounding page starts from.
 // :where() keeps specificity at zero, so any page style wins.
@@ -33,9 +33,9 @@ function addStyles(element: Element): void {
 const MASKABLE = ['text', 'tel', 'search', 'url', 'password'];
 
 export function attachInput(element: HTMLInputElement, options: FieldOptions): InputField {
-  if (element.hasAttribute(MARKER)) throw new Error('MizanUI: this input is already attached.');
+  if (element.hasAttribute(MARKER)) throw new Error('RotorUI: this input is already attached.');
   if (!MASKABLE.includes(element.type) && !(options.type === 'email' && element.type === 'email')) {
-    throw new Error(`MizanUI: type="${element.type}" does not work for ${options.type} fields. Use type="text".`);
+    throw new Error(`RotorUI: type="${element.type}" does not work for ${options.type} fields. Use type="text".`);
   }
 
   const added: string[] = [];

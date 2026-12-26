@@ -1,28 +1,28 @@
-# @mizanui/angular
+# @rotorui/angular
 
-Angular directive for [`@mizanui/inputs`](https://www.npmjs.com/package/@mizanui/inputs).
+Angular directive for [`@rotorui/inputs`](https://www.npmjs.com/package/@rotorui/inputs).
 Needs Angular 22.
 
 ```sh
-npm install @mizanui/angular@beta
+npm install @rotorui/angular@beta
 ```
 
 ```ts
 import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { MizInput } from '@mizanui/angular';
+import { RotorInput } from '@rotorui/angular';
 
 @Component({
   selector: 'app-payment',
-  imports: [ReactiveFormsModule, MizInput],
-  template: `<input mizInput="iban" [formControl]="iban">`,
+  imports: [ReactiveFormsModule, RotorInput],
+  template: `<input rotorInput="iban" [formControl]="iban">`,
 })
 export class Payment {
   iban = new FormControl('');
 }
 ```
 
-The control holds the clean value. Invalid values set the `mizInput` error; empty values are
+The control holds the clean value. Invalid values set the `rotorInput` error; empty values are
 valid, so add `Validators.required` where needed.
 
 Types: `phone`, `email`, `iban`, `amount`, `otp`. Options: `decimals`, `allowNegative`,

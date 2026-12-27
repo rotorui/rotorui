@@ -1,6 +1,6 @@
 # Project status
 
-Updated 26 December 2026.
+Updated 27 December 2026.
 
 ## Done
 
@@ -11,9 +11,11 @@ Updated 26 December 2026.
   test skipped because it needs Chrome DevTools.
 - GitHub files: CI, Pages deployment, issue templates, contribution and security guides.
 - Packed packages checked in clean projects: plain TypeScript runs; Angular compiles strictly.
+- Release workflow: a version tag sends both packages to npm, where a maintainer approves them.
 
 ## Not checked yet
 
+- The release workflow end to end. The next version will be its first real run.
 - Real Safari and real phones. WebKit on Windows is close to Safari, not identical.
 - A real clipboard paste. A real drop, which Maskito handles in the same code, is tested.
 - Native review of the Arabic and Urdu demo text.
@@ -21,8 +23,7 @@ Updated 26 December 2026.
 
 ## Next
 
-1. Connect the GitHub repo as npm's trusted publisher, so later releases need no stored token.
-2. Start `rotorcss`, the CSS layer.
+1. Start `rotorcss`, the CSS layer.
 
 ## Before a stable release
 

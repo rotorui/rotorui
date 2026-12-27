@@ -119,7 +119,7 @@ for (const dir of ['ltr', 'rtl']) {
   });
 
   test(`select list lines up with its field in ${dir}`, async ({ page }) => {
-    await load(page, dir, 'body{padding:20px 300px 900px}');
+    await load(page, dir, 'body{padding:250px 300px 900px}');
     await page.locator('#city').click();
     const list = page.locator('rotor-options:popover-open');
     const edges = async () => [await box(page, '#city'), await box(page, 'rotor-options:popover-open')] as const;
@@ -132,7 +132,7 @@ for (const dir of ['ltr', 'rtl']) {
     for (let press = 0; press < 12; press++) await page.keyboard.press('ArrowDown');
     const active = await box(page, 'rotor-options [data-active]');
     expect(active.bottom).toBeLessThanOrEqual(panel.bottom + 1);
-    await page.setViewportSize({ width: 800, height: Math.round(field.bottom + 90) });
+    await page.setViewportSize({ width: 1280, height: Math.round(field.bottom + 90) });
     await expect.poll(async () => { [field, panel] = await edges(); return Math.abs(panel.bottom - field.top + 4); }).toBeLessThan(1);
     await page.keyboard.insertText('jed');
     await expect(list.getByRole('option')).toHaveCount(1);
@@ -198,6 +198,7 @@ test('select keyboard and search', async ({ page }) => {
   expect(await value()).toBe(2);
   await search('off');
   await page.keyboard.press('Tab');
+  await expect(field).toHaveValue('Dammam');
   expect(await value()).toBe(2);
   await search('');
   await expect(options).toHaveCount(20);

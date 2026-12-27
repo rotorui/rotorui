@@ -11,8 +11,8 @@ Updated 27 December 2026.
   test skipped because it needs Chrome DevTools.
 - GitHub files: CI, Pages deployment, issue templates, contribution and security guides.
 - Packed packages checked in clean projects: plain TypeScript runs; Angular compiles strictly.
-- Release workflow: a version tag sends both packages to npm, where a maintainer approves them.
-- `rotorcss` 0.1.0-beta.0, built with its own demo page and browser tests. Not on npm yet.
+- Release workflow: a version tag sends every package to npm, where a maintainer approves them.
+- `rotorcss` 0.1.0-beta.0, built with its own demo page and browser tests, published on npm.
 
 ## Not checked yet
 
@@ -25,7 +25,7 @@ Updated 27 December 2026.
 
 ## Next
 
-1. Publish `rotorcss` to npm, with the owner's approval, then add it to the release workflow.
+1. Connect `rotorcss` to GitHub on npm, so the release workflow can submit it.
 2. More styles: alerts, badges, tables, navigation. Then interactive components, Angular first.
 
 ## Before a stable release

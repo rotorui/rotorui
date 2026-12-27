@@ -1,6 +1,6 @@
 # RotorCSS: v0.1 spec
 
-Package: `rotorcss`. Status: built, not on npm.
+Package: `rotorcss`. Status: 0.1.0-beta.0 on npm.
 
 ## Problem
 

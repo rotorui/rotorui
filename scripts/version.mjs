@@ -6,7 +6,7 @@ const check = process.argv[2] === '--check';
 const version = (check ? process.argv[3] : process.argv[2])?.replace(/^v/, '');
 if (!/^\d+\.\d+\.\d+(-[0-9a-z.]+)?$/.test(version ?? '')) throw new Error('Give a version such as 0.2.0 or 0.2.0-beta.1');
 
-for (const name of ['inputs', 'angular']) {
+for (const name of ['inputs', 'angular', 'css']) {
   const file = `packages/${name}/package.json`;
   const pkg = JSON.parse(readFileSync(file, 'utf8'));
   const own = '@rotorui/inputs';

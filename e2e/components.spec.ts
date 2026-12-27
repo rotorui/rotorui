@@ -59,7 +59,8 @@ for (const dir of ['ltr', 'rtl']) {
       await inside('#sub');
       await page.keyboard.press('Escape');
       await page.evaluate(() => scrollTo(0, 300));
-      await expect.poll(async () => Math.abs((await box(page, '#menu')).top - (await box(page, '#trigger')).bottom - 4)).toBeLessThan(1);
+      // WebKit on a busy machine can take seconds to draw a frame, and it reports scrolling with the frame.
+      await expect.poll(async () => Math.abs((await box(page, '#menu')).top - (await box(page, '#trigger')).bottom - 4), { timeout: 10_000 }).toBeLessThan(1);
     });
 
     test('submenu opens along the line with the matching arrow key', async ({ page }) => {
@@ -84,7 +85,7 @@ for (const dir of ['ltr', 'rtl']) {
       await page.locator('#print').click();
       await expect(page.locator('#menu')).toBeHidden();
       await expect(page.locator('#trigger')).toBeFocused();
-      expect(await events(page)).toEqual(['print']);
+      await expect.poll(() => events(page)).toEqual(['print']);
     });
   });
 }
@@ -135,7 +136,7 @@ test('menu keyboard', async ({ page }) => {
   await page.keyboard.press('Enter');
   await page.keyboard.press('Enter');
   await expect(page.locator('#menu')).toBeHidden();
-  expect(await events(page)).toEqual(['edit']);
+  await expect.poll(() => events(page)).toEqual(['edit']);
   await page.keyboard.press('Enter');
   await page.keyboard.press('End');
   await page.keyboard.press('ArrowUp');
@@ -166,7 +167,7 @@ test('menu mouse', async ({ page }) => {
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   await page.locator('#edit').click();
   await expect(second).toBeFocused();
-  expect(await events(page)).toEqual(['edit']);
+  await expect.poll(() => events(page)).toEqual(['edit']);
 });
 
 test('dialog closes and returns its result and focus', async ({ page }) => {
@@ -197,7 +198,7 @@ test('dialog closes and returns its result and focus', async ({ page }) => {
   await page.mouse.click(5, 5);
   await expect(dialog).toBeHidden();
   await expect(page.locator('#trigger')).toBeFocused();
-  expect(await events(page)).toEqual(['closed:', 'closed:yes', 'closed:']);
+  await expect.poll(() => events(page)).toEqual(['closed:', 'closed:yes', 'closed:']);
 });
 
 test('only the innermost part closes', async ({ page }) => {

@@ -1,6 +1,6 @@
 # Interactive components: first spec
 
-Package: `@rotorui/angular`. Styles: `rotorcss`. Status: menu and dialog built, not on npm yet.
+Package: `@rotorui/angular`. Styles: `rotorcss`. Status: 0.1.0-beta.2 on npm.
 
 ## Problem
 

@@ -4,7 +4,7 @@ Updated 27 December 2026.
 
 ## Done
 
-- `@rotorui/inputs` and `@rotorui/angular` 0.1.0-beta.1, published on npm.
+- `@rotorui/inputs` and `@rotorui/angular` 0.1.0-beta.2, published on npm.
 - Public GitHub repo with automatic tests and a live demo.
 - Demo page in Arabic, Urdu and English.
 - 25 unit tests pass. Browser tests: Chrome 72 of 72; Firefox and WebKit run the same tests
@@ -13,8 +13,8 @@ Updated 27 December 2026.
 - Packed packages checked in clean projects: plain TypeScript runs; Angular compiles strictly.
 - Release workflow: a version tag sends every package to npm, where a maintainer approves them.
   First real run: 0.1.0-beta.1.
-- `rotorcss` 0.1.0-beta.1, built with its own demo page and browser tests, published on npm.
-- Angular menu and dialog, with a demo and tests in both directions. Not on npm yet.
+- `rotorcss` 0.1.0-beta.2, built with its own demo page and browser tests, published on npm.
+- Angular menu and dialog, with a demo and tests in both directions.
 
 ## Not checked yet
 
@@ -27,8 +27,7 @@ Updated 27 December 2026.
 
 ## Next
 
-1. Release the menu and dialog as 0.1.0-beta.2.
-2. More interactive components: select, tabs, date picker.
+1. More interactive components: select, tabs, date picker.
 
 ## Before a stable release
 

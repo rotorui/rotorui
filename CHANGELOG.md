@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0-beta.2 (2026-12-27)
 
 - `@rotorui/angular`: menus with submenus, and dialogs.
 - `rotorcss`: styles for both, `r-menu` and `r-dialog`.

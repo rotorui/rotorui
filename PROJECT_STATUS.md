@@ -15,11 +15,14 @@ Updated 27 December 2026.
   First real run: 0.1.0-beta.1.
 - `rotorcss` 0.1.0-beta.2, built with its own demo page and browser tests, published on npm.
 - Angular menu and dialog, with a demo and tests in both directions.
+- Manual phone test of the three demo pages with beta.2, 27 December 2026: no problems reported. The phone
+  and browser were not recorded.
 
 ## Not checked yet
 
 - How RotorCSS looks in a Nastaliq font. The test computer has none installed.
-- Real Safari and real phones. WebKit on Windows is close to Safari, not identical.
+- Real Safari on iPhone and Mac, unless the phone test used it. WebKit in the tests is close to Safari,
+  not identical.
 - A real clipboard paste. A real drop, which Maskito handles in the same code, is tested.
 - Native review of the Arabic and Urdu demo text.
 - Angular server-side rendering in a full app. A one-off check rendered every directive without errors.

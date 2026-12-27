@@ -1,7 +1,7 @@
 # rotorcss
 
 A small CSS framework where one stylesheet works in right-to-left and left-to-right pages.
-About 2 KB gzipped, with no JavaScript. [Demo](https://rotorui.github.io/rotorui/css/)
+About 3 KB gzipped, with no JavaScript. [Demo](https://rotorui.github.io/rotorui/css/)
 
 - Set `dir` and `lang` as usual. Everything mirrors, including one direction inside another.
 - Fonts and line height for Arabic, Persian, Urdu (Nastaliq), Hebrew and Latin text.
@@ -32,9 +32,12 @@ Or link `node_modules/rotorcss/dist/rotor.min.css` from your page.
 |---|---|
 | Layout | `r-container`, `r-stack`, `r-row`, `r-grid`, `r-push` |
 | Gaps | `r-gap-s`, `r-gap-l`, `r-gap-xl` |
-| Buttons | `r-btn` with `r-btn-primary`, `r-btn-danger` or `r-btn-quiet` |
+| Buttons | `r-btn` with `r-btn-primary`, `r-btn-danger` or `r-btn-quiet`. `aria-pressed` and `aria-current` show it as selected |
 | Forms | `r-field`, `r-label`, `r-input`, `r-check`, `r-hint`, `r-error` |
 | Surfaces | `r-card` |
+| Messages | `r-alert`, `r-badge` with `r-tone-info`, `r-tone-success`, `r-tone-warning` or `r-tone-danger` |
+| Tables | `r-table`, `r-num` for number cells, `r-scroll` around wide tables |
+| Navigation | `r-nav` with `r-nav-column`, `r-crumbs`. Mark the current page with `aria-current="page"` |
 | Text | `r-start`, `r-center`, `r-end`, `r-soft`, `r-small`, `r-large` |
 | Direction | `r-ltr` for phone numbers and codes, `r-flip` for arrows |
 | Accessibility | `r-sr-only` |
@@ -52,7 +55,22 @@ Or link `node_modules/rotorcss/dist/rotor.min.css` from your page.
 Use `data-theme="light"` or `data-theme="dark"` on any element to fix its colours. Set
 `--r-gap` on a layout, or `--r-min` (smallest column) on `r-grid`, for one-off sizes.
 
+## Tables
+
+```html
+<div class="r-scroll" tabindex="0" role="region" aria-label="Bills">
+  <table class="r-table">
+    <tr><th scope="row">January</th><td class="r-num">-150.00</td></tr>
+  </table>
+</div>
+```
+
+`r-num` lines digits up on the right in both directions and keeps the minus sign in front. Outside
+a card, set `--r-scroll-bg` on `r-scroll` to the colour behind the table.
+
 ## Good to know
+
+- Colour alone does not explain an alert or badge, so say what it means in the text.
 
 - It styles plain elements such as headings and links, and removes their margins. Use `r-stack`
   for spacing.

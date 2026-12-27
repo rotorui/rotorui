@@ -26,7 +26,8 @@ Updated 27 December 2026.
 ## Next
 
 1. Connect `rotorcss` to GitHub on npm, so the release workflow can submit it.
-2. More styles: alerts, badges, tables, navigation. Then interactive components, Angular first.
+2. Release the new styles (alerts, badges, tables, navigation) as 0.1.0-beta.1.
+3. Interactive components, Angular first.
 
 ## Before a stable release
 

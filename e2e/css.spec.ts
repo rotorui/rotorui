@@ -17,6 +17,11 @@ const everything = `<main class="r-container r-stack">
   <div class="r-grid"><div class="r-card">One</div><div class="r-card r-end"><span>Two</span></div><div class="r-card r-center"><span>Three</span></div></div>
   <div class="r-field"><label class="r-label" for="a">Name</label><input class="r-input" id="a"><p class="r-hint"><span>Hint</span></p></div>
   <label class="r-check"><input type="checkbox"><span>Agree</span></label>
+  <ul class="r-nav"><li><a href="#" aria-current="page">Home</a></li><li><a href="#">Bills</a></li></ul>
+  <ul class="r-nav r-nav-column"><li><a href="#">Home</a></li></ul>
+  <ol class="r-crumbs"><li><a href="#">Home</a></li><li><a href="#">Bills</a></li><li><span>May</span></li></ol>
+  <div class="r-alert r-tone-info"><svg></svg><p><span>Saved</span></p></div>
+  <table class="r-table"><thead><tr><th>Name</th><th>Status</th></tr></thead><tbody><tr><th><span>One</span></th><td><span class="r-badge">New</span></td></tr></tbody></table>
 </main>`;
 
 test('every part mirrors exactly', async ({ page }) => {
@@ -71,6 +76,32 @@ test('a phone number keeps its order inside Arabic text', async ({ page }) => {
   expect(plus).toBeLessThan(zero!);
 });
 
+test('numbers line up on the right and keep their minus sign first', async ({ page }) => {
+  for (const attributes of ['lang="en" dir="ltr"', 'lang="ar" dir="rtl"']) {
+    await load(page, '<table class="r-table"><tr><th>x</th><td class="r-num">1,180.00</td></tr><tr><th>x</th><td class="r-num">-150.00</td></tr></table>', '', attributes);
+    const cells = await page.locator('.r-num').evaluateAll((nodes) => nodes.map((node) => {
+      const at = (index: number) => {
+        const range = document.createRange();
+        range.setStart(node.firstChild!, index);
+        range.setEnd(node.firstChild!, index + 1);
+        return range.getBoundingClientRect();
+      };
+      return { first: at(0).left, end: at(node.textContent!.length - 1).right };
+    }));
+    expect(Math.abs(cells[0]!.end - cells[1]!.end)).toBeLessThan(1);
+    expect(cells[1]!.first).toBeLessThan(cells[1]!.end - 20);
+  }
+});
+
+test('breadcrumb arrows point along the text', async ({ page }) => {
+  await load(page, ['ltr', 'rtl'].map((dir) => `<ol class="r-crumbs" dir="${dir}"><li>a</li><li>b</li></ol>`).join(''));
+  const arrows = await page.locator('li + li').evaluateAll((nodes) => nodes.map((node) => {
+    const style = getComputedStyle(node, '::before');
+    return [style.rotate, parseFloat(style.borderRightWidth) > 0, parseFloat(style.borderLeftWidth) > 0];
+  }));
+  expect(arrows).toEqual([['45deg', true, false], ['-45deg', false, true]]);
+});
+
 test('page styles win, even when they load first', async ({ page }) => {
   await load(page, `<button class="r-btn r-btn-primary">Save</button><div class="r-stack" id="out" style="--r-gap:50px"><div class="r-stack" id="in"></div></div>`, '<style>button{border-radius:0;background:rgb(1, 2, 3)}</style>');
   await page.evaluate(() => document.head.prepend(document.querySelector('style')!));
@@ -93,7 +124,7 @@ for (const lang of ['ar', 'ur', 'en']) {
       await expect(page.locator('#name-error')).not.toBeEmpty();
       await expect(page.locator('#name')).toBeFocused();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-      const small = await page.locator('.r-btn, .r-input, .r-check').evaluateAll((nodes) => nodes.filter((node) => node.getBoundingClientRect().height < 43.9 || node.scrollWidth > node.clientWidth + 1).map((node) => node.outerHTML));
+      const small = await page.locator('.r-btn, .r-input, .r-check, .r-nav a').evaluateAll((nodes) => nodes.filter((node) => node.getBoundingClientRect().height < 43.9 || node.scrollWidth > node.clientWidth + 1).map((node) => node.outerHTML));
       expect(small).toEqual([]);
       expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([]);
       expect(errors).toEqual([]);

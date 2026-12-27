@@ -12,8 +12,8 @@ main { padding-block: var(--r-space-6) var(--r-space-7); }
 header { padding-block: var(--r-space-4); border-block-end: 1px solid var(--r-rule); }
 .brand { font: 700 1.15rem/1.4 system-ui, "Segoe UI", sans-serif; }
 .lead { max-inline-size: 60ch; }
-[data-lang][aria-pressed=true] { --r-btn: var(--r-accent); --r-btn-ink: var(--r-on-accent); }
 .sample { --r-min: 19rem; align-items: start; }
+#appointments .r-table { min-inline-size: 34rem; }
 .time { font-variant-numeric: tabular-nums; }
 </style>
 </head>
@@ -34,6 +34,53 @@ header { padding-block: var(--r-space-4); border-block-end: 1px solid var(--r-ru
     <h1 data-t="title"></h1>
     <p class="lead r-soft r-large" data-t="lead"></p>
   </div>
+
+  <section class="r-stack" id="appointments">
+    <nav data-label="menu">
+      <ul class="r-nav">
+        <li><a href="#appointments" aria-current="page" data-t="appointments"></a></li>
+        <li><a href="#form" data-t="book"></a></li>
+        <li><a href="#appointments" data-t="records"></a></li>
+        <li><a href="#appointments" data-t="bills"></a></li>
+      </ul>
+    </nav>
+    <nav data-label="path">
+      <ol class="r-crumbs">
+        <li><a href="#appointments" data-t="home"></a></li>
+        <li><a href="#appointments" data-t="appointments"></a></li>
+        <li><span aria-current="page" data-t="month"></span></li>
+      </ol>
+    </nav>
+    <div class="r-grid">
+      <div class="r-alert r-tone-warning">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 2.5 16.5h15zM10 8v4M10 14.3v.1"/></svg>
+        <div><strong data-t="warnTitle"></strong><p data-t="warnText"></p></div>
+      </div>
+      <div class="r-alert r-tone-info">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg>
+        <div><strong data-t="infoTitle"></strong><p data-t="infoText"></p></div>
+      </div>
+    </div>
+    <div class="r-card r-stack">
+      <h2 data-t="appointments"></h2>
+      <div class="r-scroll" tabindex="0" role="region" data-label="appointments">
+        <table class="r-table">
+          <thead><tr><th scope="col" data-t="date"></th><th scope="col" data-t="clinic"></th><th scope="col" data-t="visit"></th><th scope="col" class="r-num" data-t="fee"></th><th scope="col" data-t="state"></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="r-ltr">2027-01-03</span></th><td data-t="dental"></td><td data-t="first"></td><td class="r-num">250.00</td><td><span class="r-badge r-tone-success" data-t="confirmed"></span></td></tr>
+            <tr><th scope="row"><span class="r-ltr">2027-01-11</span></th><td data-t="eyes"></td><td data-t="follow"></td><td class="r-num">1,180.00</td><td><span class="r-badge r-tone-warning" data-t="waiting"></span></td></tr>
+            <tr><th scope="row"><span class="r-ltr">2027-01-19</span></th><td data-t="children"></td><td data-t="first"></td><td class="r-num">90.00</td><td><span class="r-badge r-tone-info" data-t="moved"></span></td></tr>
+            <tr><th scope="row"><span class="r-ltr">2027-01-27</span></th><td data-t="dental"></td><td data-t="follow"></td><td class="r-num">-150.00</td><td><span class="r-badge r-tone-danger" data-t="cancelled"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <nav class="r-row r-gap-s" data-label="pages">
+        <a class="r-btn" href="#appointments" aria-current="page">1</a>
+        <a class="r-btn" href="#appointments">2</a>
+        <a class="r-btn" href="#appointments"><span data-t="nextPage"></span> <svg class="r-flip" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a>
+      </nav>
+    </div>
+  </section>
 
   <div class="r-grid r-gap-l sample">
     <form class="r-card r-stack" id="form" novalidate>
@@ -67,8 +114,8 @@ header { padding-block: var(--r-space-4); border-block-end: 1px solid var(--r-ru
           <svg class="r-flip" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
         </button>
         <button type="reset" class="r-btn r-btn-quiet" data-t="clear"></button>
-        <span role="status" id="status"></span>
       </div>
+      <div role="status" id="status"></div>
     </form>
 
     <div class="r-stack r-gap-l">
@@ -108,9 +155,9 @@ header { padding-block: var(--r-space-4); border-block-end: 1px solid var(--r-ru
 </main>
 <script>
 const text = {
-  ar: { title: 'ملف أنماط واحد للاتجاهين', lead: 'غيّر اللغة، وستنعكس الصفحة كلها من دون ملف أنماط ثانٍ.', book: 'حجز موعد', name: 'الاسم الكامل', nameError: 'اكتب اسمك الكامل.', phone: 'رقم الجوال', phoneHint: 'سنرسل التأكيد إلى هذا الرقم.', clinic: 'العيادة', dental: 'الأسنان', eyes: 'العيون', children: 'الأطفال', visit: 'نوع الزيارة', first: 'زيارة أولى', follow: 'متابعة', note: 'ملاحظة للطبيب', remind: 'ذكّرني قبل الموعد بيوم', submit: 'احجز الموعد', clear: 'مسح', done: 'تم حجز الموعد.', next: 'موعدك القادم', nextText: 'عيادة الأسنان، يوم الأحد. للتغيير اتصل بالعيادة.', move: 'تغيير الموعد', cancel: 'إلغاء الموعد', join: 'دخول المكالمة', dark: 'قسم داكن', darkText: 'يمكن لأي قسم أن يكون داكنًا في صفحة فاتحة.', open: 'فتح السجل', nested: 'لغة داخل لغة', nestedText: 'يحتفظ النص الإنجليزي باتجاهه وخطه:', use: 'الاستخدام' },
-  ur: { title: 'دونوں سمتوں کے لیے ایک ہی اسٹائل شیٹ', lead: 'زبان بدلیں، پورا صفحہ دوسری اسٹائل شیٹ کے بغیر پلٹ جائے گا۔', book: 'ملاقات کا وقت لیں', name: 'پورا نام', nameError: 'اپنا پورا نام لکھیں۔', phone: 'موبائل نمبر', phoneHint: 'تصدیق اسی نمبر پر بھیجی جائے گی۔', clinic: 'کلینک', dental: 'دانت', eyes: 'آنکھیں', children: 'بچے', visit: 'ملاقات کی قسم', first: 'پہلی ملاقات', follow: 'دوبارہ معائنہ', note: 'ڈاکٹر کے لیے نوٹ', remind: 'ایک دن پہلے یاد دلائیں', submit: 'وقت محفوظ کریں', clear: 'صاف کریں', done: 'وقت محفوظ ہو گیا۔', next: 'آپ کی اگلی ملاقات', nextText: 'دانتوں کا کلینک، اتوار۔ تبدیلی کے لیے کلینک کو فون کریں۔', move: 'وقت بدلیں', cancel: 'ملاقات منسوخ کریں', join: 'کال میں شامل ہوں', dark: 'گہرا حصہ', darkText: 'ہلکے صفحے میں کوئی بھی حصہ گہرا ہو سکتا ہے۔', open: 'ریکارڈ کھولیں', nested: 'زبان کے اندر زبان', nestedText: 'انگریزی متن اپنی سمت اور خط برقرار رکھتا ہے:', use: 'استعمال' },
-  en: { title: 'One stylesheet for both directions', lead: 'Change the language and the whole page mirrors, without a second stylesheet.', book: 'Book an appointment', name: 'Full name', nameError: 'Enter your full name.', phone: 'Mobile number', phoneHint: 'We send the confirmation to this number.', clinic: 'Clinic', dental: 'Dental', eyes: 'Eyes', children: 'Children', visit: 'Type of visit', first: 'First visit', follow: 'Follow-up', note: 'Note for the doctor', remind: 'Remind me one day before', submit: 'Book appointment', clear: 'Clear', done: 'Appointment booked.', next: 'Your next appointment', nextText: 'Dental clinic, Sunday. Call the clinic to change it.', move: 'Change time', cancel: 'Cancel appointment', join: 'Join call', dark: 'Dark section', darkText: 'Any section can be dark inside a light page.', open: 'Open record', nested: 'A language inside another', nestedText: 'Urdu text keeps its own direction and font:', use: 'Usage' },
+  ar: { title: 'ملف أنماط واحد للاتجاهين', lead: 'غيّر اللغة، وستنعكس الصفحة كلها من دون ملف أنماط ثانٍ.', book: 'حجز موعد', name: 'الاسم الكامل', nameError: 'اكتب اسمك الكامل.', phone: 'رقم الجوال', phoneHint: 'سنرسل التأكيد إلى هذا الرقم.', clinic: 'العيادة', dental: 'الأسنان', eyes: 'العيون', children: 'الأطفال', visit: 'نوع الزيارة', first: 'زيارة أولى', follow: 'متابعة', note: 'ملاحظة للطبيب', remind: 'ذكّرني قبل الموعد بيوم', submit: 'احجز الموعد', clear: 'مسح', done: 'تم حجز الموعد.', next: 'موعدك القادم', nextText: 'عيادة الأسنان، يوم الأحد. للتغيير اتصل بالعيادة.', move: 'تغيير الموعد', cancel: 'إلغاء الموعد', join: 'دخول المكالمة', dark: 'قسم داكن', darkText: 'يمكن لأي قسم أن يكون داكنًا في صفحة فاتحة.', open: 'فتح السجل', nested: 'لغة داخل لغة', nestedText: 'يحتفظ النص الإنجليزي باتجاهه وخطه:', use: 'الاستخدام', menu: 'القائمة', path: 'مسار الصفحة', pages: 'الصفحات', appointments: 'المواعيد', records: 'السجل الطبي', bills: 'الفواتير', home: 'الرئيسية', month: 'يناير', warnTitle: 'أحضر بطاقة الهوية', warnText: 'لا يمكن بدء الزيارة من دونها.', infoTitle: 'مواعيد جديدة', infoText: 'تعمل عيادة العيون الآن يوم السبت.', date: 'التاريخ', fee: 'الرسوم', state: 'الحالة', confirmed: 'مؤكد', waiting: 'بانتظار التأكيد', moved: 'تغيّر الموعد', cancelled: 'ملغى', nextPage: 'التالي' },
+  ur: { title: 'دونوں سمتوں کے لیے ایک ہی اسٹائل شیٹ', lead: 'زبان بدلیں، پورا صفحہ دوسری اسٹائل شیٹ کے بغیر پلٹ جائے گا۔', book: 'ملاقات کا وقت لیں', name: 'پورا نام', nameError: 'اپنا پورا نام لکھیں۔', phone: 'موبائل نمبر', phoneHint: 'تصدیق اسی نمبر پر بھیجی جائے گی۔', clinic: 'کلینک', dental: 'دانت', eyes: 'آنکھیں', children: 'بچے', visit: 'ملاقات کی قسم', first: 'پہلی ملاقات', follow: 'دوبارہ معائنہ', note: 'ڈاکٹر کے لیے نوٹ', remind: 'ایک دن پہلے یاد دلائیں', submit: 'وقت محفوظ کریں', clear: 'صاف کریں', done: 'وقت محفوظ ہو گیا۔', next: 'آپ کی اگلی ملاقات', nextText: 'دانتوں کا کلینک، اتوار۔ تبدیلی کے لیے کلینک کو فون کریں۔', move: 'وقت بدلیں', cancel: 'ملاقات منسوخ کریں', join: 'کال میں شامل ہوں', dark: 'گہرا حصہ', darkText: 'ہلکے صفحے میں کوئی بھی حصہ گہرا ہو سکتا ہے۔', open: 'ریکارڈ کھولیں', nested: 'زبان کے اندر زبان', nestedText: 'انگریزی متن اپنی سمت اور خط برقرار رکھتا ہے:', use: 'استعمال', menu: 'مینو', path: 'صفحے کا راستہ', pages: 'صفحات', appointments: 'ملاقاتیں', records: 'طبی ریکارڈ', bills: 'بل', home: 'سرورق', month: 'جنوری', warnTitle: 'شناختی کارڈ ساتھ لائیں', warnText: 'اس کے بغیر معائنہ شروع نہیں ہو سکتا۔', infoTitle: 'نئے اوقات', infoText: 'آنکھوں کا کلینک اب ہفتے کو بھی کھلا ہے۔', date: 'تاریخ', fee: 'فیس', state: 'حالت', confirmed: 'تصدیق شدہ', waiting: 'تصدیق باقی ہے', moved: 'وقت بدل گیا', cancelled: 'منسوخ', nextPage: 'اگلا' },
+  en: { title: 'One stylesheet for both directions', lead: 'Change the language and the whole page mirrors, without a second stylesheet.', book: 'Book an appointment', name: 'Full name', nameError: 'Enter your full name.', phone: 'Mobile number', phoneHint: 'We send the confirmation to this number.', clinic: 'Clinic', dental: 'Dental', eyes: 'Eyes', children: 'Children', visit: 'Type of visit', first: 'First visit', follow: 'Follow-up', note: 'Note for the doctor', remind: 'Remind me one day before', submit: 'Book appointment', clear: 'Clear', done: 'Appointment booked.', next: 'Your next appointment', nextText: 'Dental clinic, Sunday. Call the clinic to change it.', move: 'Change time', cancel: 'Cancel appointment', join: 'Join call', dark: 'Dark section', darkText: 'Any section can be dark inside a light page.', open: 'Open record', nested: 'A language inside another', nestedText: 'Urdu text keeps its own direction and font:', use: 'Usage', menu: 'Menu', path: 'Breadcrumb', pages: 'Pages', appointments: 'Appointments', records: 'Medical records', bills: 'Bills', home: 'Home', month: 'January', warnTitle: 'Bring your ID card', warnText: 'The visit cannot start without it.', infoTitle: 'New opening hours', infoText: 'The eye clinic is now open on Saturdays.', date: 'Date', fee: 'Fee', state: 'Status', confirmed: 'Confirmed', waiting: 'Waiting', moved: 'Moved', cancelled: 'Cancelled', nextPage: 'Next' },
 };
 const $ = (id) => document.getElementById(id);
 let lang = 'ar';
@@ -121,12 +168,17 @@ function show(next) {
   document.documentElement.lang = lang;
   document.documentElement.dir = english ? 'ltr' : 'rtl';
   for (const node of document.querySelectorAll('[data-t]')) node.textContent = text[lang][node.dataset.t];
+  for (const node of document.querySelectorAll('[data-label]')) node.setAttribute('aria-label', text[lang][node.dataset.label]);
   for (const button of document.querySelectorAll('[data-lang]')) button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
   $('other').lang = english ? 'ur' : 'en';
   $('other').dir = english ? 'rtl' : 'ltr';
   $('other').firstElementChild.textContent = text[english ? 'ur' : 'en'].lead;
   check(false);
-  $('status').textContent = '';
+  say('');
+}
+function say(message) {
+  $('status').innerHTML = message && '<p class="r-alert r-tone-success"></p>';
+  if (message) $('status').firstChild.textContent = message;
 }
 function check(bad) {
   $('name').setAttribute('aria-invalid', String(bad));
@@ -136,10 +188,10 @@ $('form').addEventListener('submit', (event) => {
   event.preventDefault();
   const bad = !$('name').value.trim();
   check(bad);
-  $('status').textContent = bad ? '' : text[lang].done;
+  say(bad ? '' : text[lang].done);
   if (bad) $('name').focus();
 });
-$('form').addEventListener('reset', () => { check(false); $('status').textContent = ''; });
+$('form').addEventListener('reset', () => { check(false); say(''); });
 for (const button of document.querySelectorAll('[data-lang]')) button.addEventListener('click', () => show(button.dataset.lang));
 show(lang);
 </script>

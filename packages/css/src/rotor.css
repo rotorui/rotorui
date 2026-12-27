@@ -207,9 +207,40 @@
   .r-crumbs > li { display: flex; align-items: center; gap: var(--r-space-3); }
   .r-crumbs > li + li::before { content: ""; inline-size: .45em; block-size: .45em; border-block-start: 1.5px solid var(--r-soft); border-inline-end: 1.5px solid var(--r-soft); rotate: 45deg; }
   .r-crumbs > li + li:dir(rtl)::before { rotate: -45deg; }
+
+  .r-menu {
+    min-inline-size: 12rem;
+    max-inline-size: min(22rem, 100vw - 1rem);
+    margin: 0;
+    padding: var(--r-space-1);
+    border: 1px solid var(--r-line);
+    border-radius: var(--r-radius);
+    background: var(--r-panel);
+    box-shadow: 0 .5rem 1.5rem #0003;
+    color: var(--r-ink);
+    font-size: 1rem;
+    font-weight: 400;
+    text-align: start;
+    white-space: normal;
+  }
+  .r-menu:focus-visible { outline: 0; }
+  .r-menu :is(a, button) { display: flex; align-items: center; gap: var(--r-space-2); inline-size: 100%; min-block-size: var(--r-control); padding: var(--r-space-1) var(--r-space-3); border: 0; border-radius: calc(var(--r-radius) - .125rem); background: none; color: inherit; line-height: var(--r-leading-ui); text-align: start; text-decoration: none; cursor: pointer; }
+  .r-menu :is(a, button):is(:hover, :focus-visible, [aria-expanded=true]) { background: color-mix(in oklab, transparent, var(--r-ink) 8%); }
+  .r-menu :is(a, button):focus-visible { outline-offset: -3px; }
+  .r-menu [aria-disabled=true] { opacity: .55; cursor: not-allowed; }
+  .r-menu .r-tone-danger { color: var(--r-tone); }
+  .r-menu > hr { margin-block: var(--r-space-1); }
+  .r-menu [aria-haspopup=menu]::after { content: ""; flex: none; inline-size: .5em; block-size: .5em; margin-inline-start: auto; border-block-start: 1.5px solid; border-inline-end: 1.5px solid; rotate: 45deg; }
+  .r-menu [aria-haspopup=menu]:dir(rtl)::after { rotate: -45deg; }
+
+  .r-dialog { inline-size: calc(100% - 2rem); max-inline-size: 34rem; max-block-size: calc(100dvh - 2rem); padding: var(--r-space-5); border: 1px solid var(--r-rule); border-radius: calc(var(--r-radius) * 1.5); background: var(--r-panel); color: var(--r-ink); overflow: auto; overscroll-behavior: contain; }
+  .r-dialog::backdrop { background: #0009; }
 }
 
 @layer rotor.utilities {
+  /* Layout classes such as r-stack must not show a closed menu or dialog. */
+  .r-menu:not(:popover-open), .r-dialog:not([open]) { display: none; }
+
   .r-start { text-align: start; }
   .r-center { text-align: center; }
   .r-end { text-align: end; }

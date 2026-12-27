@@ -1,7 +1,7 @@
 {
   "name": "@rotorui/angular",
   "version": "0.1.0-beta.1",
-  "description": "Angular directive for RotorUI inputs, with support for Angular forms.",
+  "description": "Angular menus, dialogs and form inputs for right-to-left and left-to-right pages.",
   "keywords": [
     "angular",
     "rtl",
@@ -10,6 +10,8 @@
     "urdu",
     "persian",
     "input",
+    "menu",
+    "dialog",
     "forms"
   ],
   "license": "MIT",

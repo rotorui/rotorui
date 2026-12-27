@@ -15,10 +15,10 @@ sentences are left to each project.
 | Tokens | Colours for light and dark, spacing, text sizes, corners |
 | Text | Fonts and line height per language (Arabic, Persian, Urdu, Hebrew, Latin), headings, links, code |
 | Layout | Container, stack, row, grid |
-| Components | Buttons, form fields, checkboxes and radios, cards, alerts, badges, tables, navigation, breadcrumbs |
+| Components | Buttons, form fields, checkboxes and radios, cards, alerts, badges, tables, navigation, breadcrumbs, menus, dialogs |
 | Utilities | Text alignment, isolated left-to-right values, mirrored icons, screen-reader text |
 
-Not in v0.1: JavaScript, utility classes for every property, menus, dialogs, web fonts,
+Not in v0.1: JavaScript, utility classes for every property, web fonts,
 a build-time theme.
 
 ## Rules

@@ -7,13 +7,14 @@ Updated 27 December 2026.
 - `@rotorui/inputs` and `@rotorui/angular` 0.1.0-beta.1, published on npm.
 - Public GitHub repo with automatic tests and a live demo.
 - Demo page in Arabic, Urdu and English.
-- 25 unit tests pass. Browser tests: Chrome 53 of 53; Firefox and WebKit run the same tests
+- 25 unit tests pass. Browser tests: Chrome 72 of 72; Firefox and WebKit run the same tests
   except the drop test, which needs Chrome DevTools.
 - GitHub files: CI, Pages deployment, issue templates, contribution and security guides.
 - Packed packages checked in clean projects: plain TypeScript runs; Angular compiles strictly.
 - Release workflow: a version tag sends every package to npm, where a maintainer approves them.
   First real run: 0.1.0-beta.1.
 - `rotorcss` 0.1.0-beta.1, built with its own demo page and browser tests, published on npm.
+- Angular menu and dialog, with a demo and tests in both directions. Not on npm yet.
 
 ## Not checked yet
 
@@ -21,11 +22,13 @@ Updated 27 December 2026.
 - Real Safari and real phones. WebKit on Windows is close to Safari, not identical.
 - A real clipboard paste. A real drop, which Maskito handles in the same code, is tested.
 - Native review of the Arabic and Urdu demo text.
-- Angular server-side rendering.
+- Angular server-side rendering in a full app. A one-off check rendered every directive without errors.
+- Menus and dialogs with a real screen reader.
 
 ## Next
 
-1. Interactive components, Angular first.
+1. Release the menu and dialog as 0.1.0-beta.2.
+2. More interactive components: select, tabs, date picker.
 
 ## Before a stable release
 

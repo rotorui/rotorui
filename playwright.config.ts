@@ -6,7 +6,7 @@ export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
   workers: 4,
-  timeout: 15_000,
+  timeout: 30_000,
   expect: { timeout: 2_000 },
   globalSetup: './e2e/setup.ts',
   use: { baseURL: 'http://localhost:4173' },

@@ -12,6 +12,9 @@ import {
   type FieldOptions, type FieldType, type InputField,
 } from '@rotorui/inputs';
 
+export { RotorDialog, RotorDialogTrigger } from './dialog.js';
+export { RotorMenu, RotorMenuItem, RotorMenuTrigger } from './menu.js';
+
 /**
  * Makes a text input safe for phone, email, IBAN, amount or one-time-code values in any
  * page direction. The form control holds the clean value.

@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "rootDir": ".", "outDir": "../../test-results/angular-demo", "experimentalDecorators": true, "importHelpers": true, "declaration": false },
+  "angularCompilerOptions": { "strictTemplates": true },
+  "files": ["app.ts"]
+}

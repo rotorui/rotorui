@@ -1,4 +1,6 @@
 import { execFileSync } from 'node:child_process';
+import linker from '@angular/compiler-cli/linker/babel';
+import { transformAsync } from '@babel/core';
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { build } from 'esbuild';
@@ -17,6 +19,22 @@ run('node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js', '-p', 'packages
 
 mkdirSync('demo/dist', { recursive: true });
 copyFileSync(bundle, 'demo/dist/rotorui-inputs.js');
+
+run('node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js', '-p', 'demo/angular/tsconfig.json');
+// Angular packages are published half compiled; the linker finishes them, as the Angular CLI does.
+const link = {
+  name: 'angular-linker',
+  setup: ({ onLoad }) => onLoad({ filter: /[\\/](@angular|angular[\\/]dist)[\\/].*\.m?js$/ }, async ({ path }) => {
+    const code = readFileSync(path, 'utf8');
+    if (!code.includes('ɵɵngDeclare')) return { contents: code };
+    return { contents: (await transformAsync(code, { filename: path, plugins: [[linker, { linkerJitMode: false }]], babelrc: false, configFile: false, compact: false })).code };
+  }),
+};
+await build({
+  entryPoints: ['test-results/angular-demo/app.js'], outfile: 'demo/dist/angular-demo.js', plugins: [link],
+  bundle: true, minify: true, format: 'esm', target: 'es2022', legalComments: 'none',
+  define: { ngDevMode: 'false', ngJitMode: 'false' },
+});
 
 const css = readFileSync('packages/css/src/rotor.css', 'utf8');
 const physical = css.replace(/\/\*[\s\S]*?\*\//g, '').match(/[\w-]*\b(left|right|width|height|top|bottom)\b(?=[\w-]*\s*[:;])/g)?.filter((name) => name !== 'line-height');

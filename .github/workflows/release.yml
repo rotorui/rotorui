@@ -35,5 +35,7 @@ jobs:
           npm stage publish "./pack/rotorui-inputs-$version.tgz" --tag "$tag" --access public
           npm stage publish "./pack/rotorui-angular-$version.tgz" --tag "$tag" --access public
           npm stage publish "./pack/rotorcss-$version.tgz" --tag "$tag" --access public
-      - run: gh release create "$GITHUB_REF_NAME" --draft --verify-tag --generate-notes -R "$GITHUB_REPOSITORY"
+      - run: |
+          case "$GITHUB_REF_NAME" in *-*) pre=true ;; *) pre=false ;; esac
+          gh release create "$GITHUB_REF_NAME" --draft --prerelease="$pre" --verify-tag --generate-notes -R "$GITHUB_REPOSITORY"
         env: { GH_TOKEN: '${{ github.token }}' }

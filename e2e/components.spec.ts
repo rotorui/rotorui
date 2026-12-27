@@ -132,7 +132,7 @@ for (const dir of ['ltr', 'rtl']) {
     for (let press = 0; press < 12; press++) await page.keyboard.press('ArrowDown');
     const active = await box(page, 'rotor-options [data-active]');
     expect(active.bottom).toBeLessThanOrEqual(panel.bottom + 1);
-    await page.setViewportSize({ width: 800, height: Math.round(field.bottom + 60) });
+    await page.setViewportSize({ width: 800, height: Math.round(field.bottom + 90) });
     await expect.poll(async () => { [field, panel] = await edges(); return Math.abs(panel.bottom - field.top + 4); }).toBeLessThan(1);
     await page.keyboard.insertText('jed');
     await expect(list.getByRole('option')).toHaveCount(1);

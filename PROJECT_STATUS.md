@@ -7,7 +7,7 @@ Updated 28 December 2026.
 - `@rotorui/inputs` and `@rotorui/angular` 0.1.0-beta.2, published on npm.
 - Public GitHub repo with automatic tests and a live demo.
 - Demo page in Arabic, Urdu and English.
-- 25 unit tests pass. Browser tests: Chrome 79 of 79; Firefox and WebKit run the same tests
+- 25 unit tests pass. Browser tests: Chrome 78 of 78; Firefox and WebKit run the same tests
   except the drop test, which needs Chrome DevTools.
 - GitHub files: CI, Pages deployment, issue templates, contribution and security guides.
 - Packed packages checked in clean projects: plain TypeScript runs; Angular compiles strictly.

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RotorCSS</title>
+<meta name="description" content="A small CSS framework where one stylesheet works in right-to-left and left-to-right pages.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../dist/rotor.min.css">
+<style>
+main { padding-block: var(--r-space-6) var(--r-space-7); }
+header { padding-block: var(--r-space-4); border-block-end: 1px solid var(--r-rule); }
+.brand { font: 700 1.15rem/1.4 system-ui, "Segoe UI", sans-serif; }
+.lead { max-inline-size: 60ch; }
+[data-lang][aria-pressed=true] { --r-btn: var(--r-accent); --r-btn-ink: var(--r-on-accent); }
+.sample { --r-min: 19rem; align-items: start; }
+.time { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header>
+  <div class="r-container r-row">
+    <span class="brand r-ltr">RotorCSS</span>
+    <a href="../" class="r-ltr">RotorUI inputs</a>
+    <div class="r-row r-gap-s r-push" role="group" aria-label="Language">
+      <button type="button" class="r-btn" data-lang="ar" lang="ar">العربية</button>
+      <button type="button" class="r-btn" data-lang="ur" lang="ur">اردو</button>
+      <button type="button" class="r-btn" data-lang="en" lang="en">English</button>
+    </div>
+  </div>
+</header>
+<main class="r-container r-stack r-gap-xl">
+  <div class="r-stack">
+    <h1 data-t="title"></h1>
+    <p class="lead r-soft r-large" data-t="lead"></p>
+  </div>
+
+  <div class="r-grid r-gap-l sample">
+    <form class="r-card r-stack" id="form" novalidate>
+      <h2 data-t="book"></h2>
+      <div class="r-field">
+        <label class="r-label" for="name" data-t="name"></label>
+        <input class="r-input" id="name" autocomplete="name" aria-describedby="name-error">
+        <p class="r-error" id="name-error"></p>
+      </div>
+      <div class="r-field">
+        <label class="r-label" for="phone" data-t="phone"></label>
+        <input class="r-input" id="phone" type="tel" value="+966501234567" autocomplete="tel" aria-describedby="phone-hint">
+        <p class="r-hint" id="phone-hint" data-t="phoneHint"></p>
+      </div>
+      <div class="r-field">
+        <label class="r-label" for="clinic" data-t="clinic"></label>
+        <select class="r-input" id="clinic"><option data-t="dental"></option><option data-t="eyes"></option><option data-t="children"></option></select>
+      </div>
+      <fieldset>
+        <legend class="r-label" data-t="visit"></legend>
+        <label class="r-check"><input type="radio" name="visit" checked><span data-t="first"></span></label>
+        <label class="r-check"><input type="radio" name="visit"><span data-t="follow"></span></label>
+      </fieldset>
+      <div class="r-field">
+        <label class="r-label" for="note" data-t="note"></label>
+        <textarea class="r-input" id="note"></textarea>
+      </div>
+      <label class="r-check"><input type="checkbox" checked><span data-t="remind"></span></label>
+      <div class="r-row r-gap-s">
+        <button class="r-btn r-btn-primary"><span data-t="submit"></span>
+          <svg class="r-flip" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg>
+        </button>
+        <button type="reset" class="r-btn r-btn-quiet" data-t="clear"></button>
+        <span role="status" id="status"></span>
+      </div>
+    </form>
+
+    <div class="r-stack r-gap-l">
+      <article class="r-card r-stack">
+        <h2 data-t="next"></h2>
+        <p data-t="nextText"></p>
+        <div class="r-row"><strong class="time"><bdi>10:30</bdi></strong><span class="r-ltr r-push">+966 11 234 5678</span></div>
+        <div class="r-row r-gap-s">
+          <button type="button" class="r-btn" data-t="move"></button>
+          <button type="button" class="r-btn r-btn-danger" data-t="cancel"></button>
+          <button type="button" class="r-btn" disabled data-t="join"></button>
+        </div>
+      </article>
+      <article class="r-card r-stack" data-theme="dark">
+        <h2 data-t="dark"></h2>
+        <p class="r-soft" data-t="darkText"></p>
+        <div><button type="button" class="r-btn r-btn-primary" data-t="open"></button></div>
+      </article>
+      <article class="r-card r-stack" id="nested">
+        <h2 data-t="nested"></h2>
+        <p data-t="nestedText"></p>
+        <blockquote id="other" class="r-stack r-gap-s"><p></p></blockquote>
+      </article>
+    </div>
+  </div>
+
+  <section class="r-stack">
+    <h2 data-t="use"></h2>
+    <pre class="r-card" tabindex="0" role="region" aria-label="Code"><code>&lt;div class="r-card r-stack"&gt;
+  &lt;div class="r-field"&gt;
+    &lt;label class="r-label" for="name"&gt;Name&lt;/label&gt;
+    &lt;input class="r-input" id="name"&gt;
+  &lt;/div&gt;
+  &lt;button class="r-btn r-btn-primary"&gt;Save&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+</main>
+<script>
+const text = {
+  ar: { title: 'ملف أنماط واحد للاتجاهين', lead: 'غيّر اللغة، وستنعكس الصفحة كلها من دون ملف أنماط ثانٍ.', book: 'حجز موعد', name: 'الاسم الكامل', nameError: 'اكتب اسمك الكامل.', phone: 'رقم الجوال', phoneHint: 'سنرسل التأكيد إلى هذا الرقم.', clinic: 'العيادة', dental: 'الأسنان', eyes: 'العيون', children: 'الأطفال', visit: 'نوع الزيارة', first: 'زيارة أولى', follow: 'متابعة', note: 'ملاحظة للطبيب', remind: 'ذكّرني قبل الموعد بيوم', submit: 'احجز الموعد', clear: 'مسح', done: 'تم حجز الموعد.', next: 'موعدك القادم', nextText: 'عيادة الأسنان، يوم الأحد. للتغيير اتصل بالعيادة.', move: 'تغيير الموعد', cancel: 'إلغاء الموعد', join: 'دخول المكالمة', dark: 'قسم داكن', darkText: 'يمكن لأي قسم أن يكون داكنًا في صفحة فاتحة.', open: 'فتح السجل', nested: 'لغة داخل لغة', nestedText: 'يحتفظ النص الإنجليزي باتجاهه وخطه:', use: 'الاستخدام' },
+  ur: { title: 'دونوں سمتوں کے لیے ایک ہی اسٹائل شیٹ', lead: 'زبان بدلیں، پورا صفحہ دوسری اسٹائل شیٹ کے بغیر پلٹ جائے گا۔', book: 'ملاقات کا وقت لیں', name: 'پورا نام', nameError: 'اپنا پورا نام لکھیں۔', phone: 'موبائل نمبر', phoneHint: 'تصدیق اسی نمبر پر بھیجی جائے گی۔', clinic: 'کلینک', dental: 'دانت', eyes: 'آنکھیں', children: 'بچے', visit: 'ملاقات کی قسم', first: 'پہلی ملاقات', follow: 'دوبارہ معائنہ', note: 'ڈاکٹر کے لیے نوٹ', remind: 'ایک دن پہلے یاد دلائیں', submit: 'وقت محفوظ کریں', clear: 'صاف کریں', done: 'وقت محفوظ ہو گیا۔', next: 'آپ کی اگلی ملاقات', nextText: 'دانتوں کا کلینک، اتوار۔ تبدیلی کے لیے کلینک کو فون کریں۔', move: 'وقت بدلیں', cancel: 'ملاقات منسوخ کریں', join: 'کال میں شامل ہوں', dark: 'گہرا حصہ', darkText: 'ہلکے صفحے میں کوئی بھی حصہ گہرا ہو سکتا ہے۔', open: 'ریکارڈ کھولیں', nested: 'زبان کے اندر زبان', nestedText: 'انگریزی متن اپنی سمت اور خط برقرار رکھتا ہے:', use: 'استعمال' },
+  en: { title: 'One stylesheet for both directions', lead: 'Change the language and the whole page mirrors, without a second stylesheet.', book: 'Book an appointment', name: 'Full name', nameError: 'Enter your full name.', phone: 'Mobile number', phoneHint: 'We send the confirmation to this number.', clinic: 'Clinic', dental: 'Dental', eyes: 'Eyes', children: 'Children', visit: 'Type of visit', first: 'First visit', follow: 'Follow-up', note: 'Note for the doctor', remind: 'Remind me one day before', submit: 'Book appointment', clear: 'Clear', done: 'Appointment booked.', next: 'Your next appointment', nextText: 'Dental clinic, Sunday. Call the clinic to change it.', move: 'Change time', cancel: 'Cancel appointment', join: 'Join call', dark: 'Dark section', darkText: 'Any section can be dark inside a light page.', open: 'Open record', nested: 'A language inside another', nestedText: 'Urdu text keeps its own direction and font:', use: 'Usage' },
+};
+const $ = (id) => document.getElementById(id);
+let lang = 'ar';
+
+function show(next) {
+  lang = next;
+  const english = lang === 'en';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = english ? 'ltr' : 'rtl';
+  for (const node of document.querySelectorAll('[data-t]')) node.textContent = text[lang][node.dataset.t];
+  for (const button of document.querySelectorAll('[data-lang]')) button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+  $('other').lang = english ? 'ur' : 'en';
+  $('other').dir = english ? 'rtl' : 'ltr';
+  $('other').firstElementChild.textContent = text[english ? 'ur' : 'en'].lead;
+  check(false);
+  $('status').textContent = '';
+}
+function check(bad) {
+  $('name').setAttribute('aria-invalid', String(bad));
+  $('name-error').textContent = bad ? text[lang].nameError : '';
+}
+$('form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const bad = !$('name').value.trim();
+  check(bad);
+  $('status').textContent = bad ? '' : text[lang].done;
+  if (bad) $('name').focus();
+});
+$('form').addEventListener('reset', () => { check(false); $('status').textContent = ''; });
+for (const button of document.querySelectorAll('[data-lang]')) button.addEventListener('click', () => show(button.dataset.lang));
+show(lang);
+</script>
+</body>
+</html>

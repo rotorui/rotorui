@@ -11,6 +11,7 @@ reads the same in both directions, and so should your interface.
 |---|---|
 | [`@rotorui/inputs`](packages/inputs) | Phone, email, IBAN, amount and one-time-code inputs for any framework |
 | [`@rotorui/angular`](packages/angular) | Angular directive for the same inputs |
+| [`rotorcss`](packages/css) | Small CSS framework for both directions ([demo](https://rotorui.github.io/rotorui/css/)). Not on npm yet |
 
 ## Install
 

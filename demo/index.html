@@ -13,6 +13,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 "Segoe UI",sy
 :lang(ur) body,body:lang(ur){font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting","Segoe UI",serif;line-height:2.2}
 main,header{max-width:62rem;margin-inline:auto;padding-inline:1.25rem}
 header{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding-block:1.25rem}
+header a{color:var(--accent)}
 .brand{font:700 1.15rem/1.4 "Segoe UI",system-ui,sans-serif}
 .langs{display:flex;border:1px solid var(--line);border-radius:.5rem;overflow:hidden}
 .langs button{min-height:2.75rem;padding:0 1rem;border:0;background:none;color:inherit;font:600 .95rem "Segoe UI",system-ui,sans-serif;cursor:pointer}
@@ -36,7 +37,7 @@ pre{margin:0;overflow-x:auto;font:.9rem/1.6 Consolas,monospace;text-align:left}
 </head>
 <body>
 <header>
-  <span class="brand" dir="ltr">RotorUI inputs</span>
+  <div><span class="brand" dir="ltr">RotorUI inputs</span> &nbsp; <a href="css/">RotorCSS</a></div>
   <div class="langs" role="group" aria-label="Language">
     <button type="button" data-lang="ar" lang="ar">العربية</button>
     <button type="button" data-lang="ur" lang="ur">اردو</button>

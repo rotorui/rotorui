@@ -1,5 +1,9 @@
 # Changelog
 
+## rotorcss 0.1.0-beta.0 (not on npm yet)
+
+- First version: tokens, text, layout, buttons, form fields and cards.
+
 ## 0.1.0-beta.0 (2026-12-26)
 
 First beta.

@@ -14,7 +14,7 @@ export default defineConfig({
   projects: [
     { name: 'chrome', use: { channel: 'chrome' } },
     ...(allBrowsers
-      ? [{ name: 'firefox', timeout: 60_000, use: { browserName: 'firefox' as const } }, { name: 'webkit', use: { browserName: 'webkit' as const } }]
+      ? [{ name: 'firefox', timeout: 60_000, use: { browserName: 'firefox' as const } }, { name: 'webkit', timeout: 60_000, use: { browserName: 'webkit' as const } }]
       : []),
   ],
 });

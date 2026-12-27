@@ -1,0 +1,42 @@
+{
+  "name": "rotorcss",
+  "version": "0.1.0-beta.0",
+  "description": "A small CSS framework where one stylesheet works in right-to-left and left-to-right pages.",
+  "keywords": [
+    "css",
+    "css-framework",
+    "rtl",
+    "bidi",
+    "arabic",
+    "urdu",
+    "persian",
+    "hebrew",
+    "logical-properties"
+  ],
+  "license": "MIT",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "style": "./dist/rotor.css",
+  "exports": {
+    ".": "./dist/rotor.css",
+    "./min": "./dist/rotor.min.css",
+    "./dist/*": "./dist/*"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "tag": "beta"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rotorui/rotorui.git",
+    "directory": "packages/css"
+  },
+  "homepage": "https://rotorui.github.io/rotorui/css/",
+  "bugs": {
+    "url": "https://github.com/rotorui/rotorui/issues"
+  }
+}

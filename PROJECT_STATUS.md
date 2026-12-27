@@ -12,9 +12,11 @@ Updated 27 December 2026.
 - GitHub files: CI, Pages deployment, issue templates, contribution and security guides.
 - Packed packages checked in clean projects: plain TypeScript runs; Angular compiles strictly.
 - Release workflow: a version tag sends both packages to npm, where a maintainer approves them.
+- `rotorcss` 0.1.0-beta.0, built with its own demo page and browser tests. Not on npm yet.
 
 ## Not checked yet
 
+- How RotorCSS looks in a Nastaliq font. The test computer has none installed.
 - The release workflow end to end. The next version will be its first real run.
 - Real Safari and real phones. WebKit on Windows is close to Safari, not identical.
 - A real clipboard paste. A real drop, which Maskito handles in the same code, is tested.
@@ -23,7 +25,8 @@ Updated 27 December 2026.
 
 ## Next
 
-1. Start `rotorcss`, the CSS layer.
+1. Publish `rotorcss` to npm, with the owner's approval, then add it to the release workflow.
+2. More styles: alerts, badges, tables, navigation. Then interactive components, Angular first.
 
 ## Before a stable release
 

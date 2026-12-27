@@ -1,0 +1,182 @@
+/*! RotorCSS, MIT, https://github.com/rotorui/rotorui */
+@layer rotor.base, rotor.layout, rotor.components, rotor.utilities;
+
+@layer rotor.base {
+  :where(:root) {
+    color-scheme: light dark;
+
+    --r-bg: light-dark(#f3f6f5, #0e1716);
+    --r-panel: light-dark(#fff, #162221);
+    --r-ink: light-dark(#132421, #e5efed);
+    --r-soft: light-dark(#50625e, #a0b4b0);
+    --r-rule: light-dark(#d5dfdc, #2a3a37);
+    --r-line: light-dark(#74877f, #6d827e);
+    --r-accent: light-dark(#0b6b5d, #5fd0bd);
+    --r-on-accent: light-dark(#fff, #06201b);
+    --r-danger: light-dark(#a92a1f, #ff9d92);
+    --r-on-danger: light-dark(#fff, #2b0703);
+
+    --r-space-1: .25rem;
+    --r-space-2: .5rem;
+    --r-space-3: .75rem;
+    --r-space-4: 1rem;
+    --r-space-5: 1.5rem;
+    --r-space-6: 2.5rem;
+    --r-space-7: 4rem;
+
+    --r-text-s: .9rem;
+    --r-text-l: 1.2rem;
+    --r-text-xl: 1.5rem;
+    --r-text-2xl: clamp(1.75rem, 1.35rem + 2vw, 2.6rem);
+
+    --r-radius: .5rem;
+    --r-control: 2.75rem;
+    --r-page: 68rem;
+    --r-mono: ui-monospace, Consolas, Menlo, monospace;
+  }
+
+  /* Text settings restart at every lang attribute, so languages can be nested. */
+  :where(:root, [lang]) {
+    --r-font: system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --r-leading: 1.6;
+    --r-leading-heading: 1.25;
+    --r-leading-ui: 1.4;
+  }
+  :where(:root, [lang]):where(:lang(ar), :lang(fa), :lang(ps), :lang(ckb), :lang(ug)) {
+    --r-font: "Segoe UI", "SF Arabic", "Noto Sans Arabic", "Geeza Pro", Tahoma, system-ui, sans-serif;
+    --r-leading: 1.8;
+    --r-leading-heading: 1.45;
+    --r-leading-ui: 1.5;
+  }
+  :where(:root, [lang]):where(:lang(ur), :lang(ks)) {
+    --r-font: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Segoe UI", Tahoma, serif;
+    --r-leading: 2.2;
+    --r-leading-heading: 2;
+    --r-leading-ui: 2;
+  }
+  :where(body, [lang]) {
+    font-family: var(--r-font);
+    line-height: var(--r-leading);
+  }
+
+  /* Slanting and letter spacing break joined Arabic letters. */
+  :where(em, i, cite, dfn, address):where(:lang(ar), :lang(fa), :lang(ur), :lang(ps), :lang(ckb), :lang(ug), :lang(ks)) { font-style: normal; }
+  :where(em):where(:lang(ar), :lang(fa), :lang(ur), :lang(ps), :lang(ckb), :lang(ug), :lang(ks)) { font-weight: 600; }
+
+  :where(*, ::before, ::after) { box-sizing: border-box; }
+  :where(html) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  :where(body) { margin: 0; }
+  :where(body, [data-theme]) { background: var(--r-bg); color: var(--r-ink); }
+  :where([data-theme=light]) { color-scheme: light; }
+  :where([data-theme=dark]) { color-scheme: dark; }
+
+  :where(h1, h2, h3, h4) { margin: 0; line-height: var(--r-leading-heading); text-wrap: balance; }
+  :where(h1) { font-size: var(--r-text-2xl); }
+  :where(h2) { font-size: var(--r-text-xl); }
+  :where(h3) { font-size: var(--r-text-l); }
+  :where(h4) { font-size: 1rem; }
+  :where(p, ul, ol, dl, pre, figure, blockquote) { margin-block: 0; }
+  :where(figure, blockquote) { margin-inline: 0; }
+  :where(p, li, h1, h2, h3, h4) { overflow-wrap: break-word; }
+  :where(a) { color: var(--r-accent); text-underline-offset: .25em; }
+  :where(img, svg, video) { max-inline-size: 100%; block-size: auto; }
+  :where(hr) { inline-size: 100%; margin: 0; border: 0; border-block-start: 1px solid var(--r-rule); }
+  :where(fieldset) { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+  :where(legend) { padding: 0; }
+  :where(button, input, select, textarea) { font: inherit; color: inherit; }
+
+  /* Code is left-to-right in every language. */
+  :where(code, kbd, samp, pre) { direction: ltr; unicode-bidi: isolate; font-family: var(--r-mono); font-size: .95em; }
+  :where(pre) { overflow-x: auto; line-height: 1.6; }
+  :where(pre code) { font-size: inherit; }
+
+  :where(:focus-visible) { outline: 3px solid var(--r-accent); outline-offset: 2px; }
+}
+
+@layer rotor.layout {
+  .r-container { inline-size: 100%; max-inline-size: var(--r-page); margin-inline: auto; padding-inline: var(--r-space-4); }
+
+  /* --r-gap is set again on each element, so changing one never affects those inside it. */
+  .r-stack, .r-row, .r-grid { --r-gap: var(--r-space-4); gap: var(--r-gap); }
+  .r-stack { display: flex; flex-direction: column; }
+  .r-stack > * { min-inline-size: 0; }
+  .r-row { display: flex; flex-wrap: wrap; align-items: center; }
+  .r-grid { --r-min: 16rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--r-min)), 1fr)); }
+  .r-push { margin-inline-start: auto; }
+  /* An item's own direction decides its margin sides, so swap them when it differs from the row. */
+  :dir(rtl) > .r-push:is(.r-ltr, [dir=ltr]), :dir(ltr) > .r-push[dir=rtl] { margin-inline: 0 auto; }
+}
+
+@layer rotor.components {
+  .r-btn {
+    --r-btn: var(--r-panel);
+    --r-btn-ink: var(--r-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--r-space-2);
+    min-block-size: var(--r-control);
+    padding: var(--r-space-1) var(--r-space-4);
+    border: 1px solid var(--r-line);
+    border-radius: var(--r-radius);
+    background: var(--r-btn);
+    color: var(--r-btn-ink);
+    font-weight: 600;
+    line-height: var(--r-leading-ui);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .r-btn:hover { background: color-mix(in oklab, var(--r-btn), var(--r-ink) 10%); }
+  .r-btn:active { background: color-mix(in oklab, var(--r-btn), var(--r-ink) 18%); }
+  .r-btn-primary { --r-btn: var(--r-accent); --r-btn-ink: var(--r-on-accent); border-color: transparent; }
+  .r-btn-danger { --r-btn: var(--r-danger); --r-btn-ink: var(--r-on-danger); border-color: transparent; }
+  .r-btn-quiet { --r-btn: transparent; --r-btn-ink: var(--r-accent); border-color: transparent; }
+  .r-btn:is(:disabled, [aria-disabled=true]) { opacity: .55; cursor: not-allowed; }
+
+  .r-field { display: grid; gap: var(--r-space-1); min-inline-size: 0; }
+  .r-label { font-weight: 600; }
+  .r-hint { color: var(--r-soft); font-size: var(--r-text-s); }
+  .r-error { color: var(--r-danger); font-size: var(--r-text-s); }
+  .r-error:empty { display: none; }
+
+  .r-input {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: var(--r-control);
+    padding: var(--r-space-1) var(--r-space-3);
+    border: 1px solid var(--r-line);
+    border-radius: var(--r-radius);
+    background-color: var(--r-panel);
+    line-height: var(--r-leading-ui);
+  }
+  textarea.r-input { min-block-size: 7rem; padding-block: var(--r-space-2); resize: block; }
+  .r-input::placeholder { color: var(--r-soft); opacity: 1; }
+  .r-input[aria-invalid=true] { border-color: var(--r-danger); box-shadow: inset 0 0 0 1px var(--r-danger); }
+  .r-input:disabled { opacity: .55; cursor: not-allowed; }
+
+  .r-check { display: flex; align-items: start; gap: var(--r-space-2); padding-block: calc((var(--r-control) - 1lh) / 2); cursor: pointer; }
+  .r-check > input { flex: none; inline-size: 1.25rem; block-size: 1.25rem; margin: calc((1lh - 1.25rem) / 2) 0 0; accent-color: var(--r-accent); cursor: inherit; }
+
+  .r-card { padding: var(--r-space-5); border: 1px solid var(--r-rule); border-radius: calc(var(--r-radius) * 1.5); background: var(--r-panel); }
+}
+
+@layer rotor.utilities {
+  .r-start { text-align: start; }
+  .r-center { text-align: center; }
+  .r-end { text-align: end; }
+  .r-soft { color: var(--r-soft); }
+  .r-small { font-size: var(--r-text-s); }
+  .r-large { font-size: var(--r-text-l); }
+  .r-gap-s { --r-gap: var(--r-space-2); }
+  .r-gap-l { --r-gap: var(--r-space-5); }
+  .r-gap-xl { --r-gap: var(--r-space-6); }
+
+  /* Phone numbers, emails and codes: keeps their order inside right-to-left text. */
+  .r-ltr { direction: ltr; unicode-bidi: isolate; }
+
+  /* Arrows and other icons that point along the text. */
+  .r-flip:dir(rtl) { scale: -1 1; }
+
+  .r-sr-only:not(:focus, :active) { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+}

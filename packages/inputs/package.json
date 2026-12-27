@@ -1,6 +1,6 @@
 {
   "name": "@rotorui/inputs",
-  "version": "0.1.0-beta.0",
+  "version": "0.1.0-beta.1",
   "description": "Phone, email, IBAN, amount and one-time-code inputs that work in right-to-left and left-to-right pages.",
   "keywords": [
     "rtl",

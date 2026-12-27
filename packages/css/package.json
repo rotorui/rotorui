@@ -1,6 +1,6 @@
 {
   "name": "rotorcss",
-  "version": "0.1.0-beta.0",
+  "version": "0.1.0-beta.1",
   "description": "A small CSS framework where one stylesheet works in right-to-left and left-to-right pages.",
   "keywords": [
     "css",

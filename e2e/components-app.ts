@@ -1,11 +1,12 @@
 import '@angular/compiler';
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { RotorDialog, RotorDialogTrigger, RotorMenu, RotorMenuItem, RotorMenuTrigger } from '@rotorui/angular';
+import { RotorDialog, RotorDialogTrigger, RotorMenu, RotorMenuItem, RotorMenuTrigger, RotorSelect, RotorTab, RotorTabList, RotorTabPanel, RotorTabs } from '@rotorui/angular';
 
 @Component({
   selector: 'app-root',
-  imports: [RotorDialog, RotorDialogTrigger, RotorMenu, RotorMenuItem, RotorMenuTrigger],
+  imports: [ReactiveFormsModule, RotorSelect, RotorTab, RotorTabList, RotorTabPanel, RotorTabs, RotorDialog, RotorDialogTrigger, RotorMenu, RotorMenuItem, RotorMenuTrigger],
   template: `
     <button id="before">before</button>
     <button id="trigger" [rotorMenuTrigger]="menu">Actions</button>
@@ -35,13 +36,25 @@ import { RotorDialog, RotorDialogTrigger, RotorMenu, RotorMenuItem, RotorMenuTri
       <p id="words">Some words</p>
       <button id="inner-trigger" [rotorMenuTrigger]="inner">Inner</button>
       <div rotorMenu #inner="rotorMenu" id="inner" class="r-menu"><button rotorMenuItem id="inner-item">Item</button></div>
+      <input id="inner-select" class="r-input" aria-label="Inner" [rotorSelect]="cities()">
       <form method="dialog"><button id="yes" value="yes">Yes</button></form>
     </dialog>
-    <dialog rotorDialog #strict="rotorDialog" id="strict" class="r-dialog" aria-label="Strict" [dismissible]="false"><button id="done" (click)="strict.close('done')">Done</button></dialog>`,
+    <dialog rotorDialog #strict="rotorDialog" id="strict" class="r-dialog" aria-label="Strict" [dismissible]="false"><button id="done" (click)="strict.close('done')">Done</button></dialog>
+    <form class="r-field" (submit)="$event.preventDefault(); log('submit')"><label for="city">City</label><input id="city" class="r-input" [rotorSelect]="cities()" [formControl]="city"></form>
+    <div rotorTabs [(selected)]="tab">
+      <div rotorTabList class="r-tabs" aria-label="Parts">
+        @for (name of tabs(); track name) { <button rotorTab="{{ name }}" [disabled]="name === 'off'">{{ name }}</button> }
+      </div>
+      @for (name of tabs(); track name) { <div rotorTabPanel="{{ name }}" class="r-stack">Panel {{ name }}</div> }
+    </div>`,
 })
 class App {
   placement = signal<'start' | 'end'>('start');
   shown = signal(true);
+  city = new FormControl<number | null>(2);
+  cities = signal(['Jeddah', 'Dammam', 'Off', 'الرياض', 'أبها', 'مكة المكرمة', 'کراچی', 'Zone ٥', ...Array.from({ length: 12 }, (_, index) => `Extra ${index}`)].map((label, index) => ({ value: index + 1, label, disabled: label === 'Off' })));
+  tabs = signal(['one', 'off', 'two words', 'three']);
+  tab = signal<string | undefined>(undefined);
   events: string[] = [];
   constructor() {
     Object.assign(window, { app: this });

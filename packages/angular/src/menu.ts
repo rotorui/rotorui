@@ -1,14 +1,11 @@
 import { booleanAttribute, computed, DestroyRef, Directive, ElementRef, inject, input, Renderer2, signal } from '@angular/core';
 
+import { followPage, place } from './place.js';
 import { plainButton } from './plain-button.js';
+import { searchable } from './text.js';
 
-const GAP = 4;
-const EDGE = 8;
 const SEARCH_PAUSE = 700;
 let count = 0;
-
-/** Lower case, without Arabic marks, accents or invisible direction marks. */
-const searchable = (text: string): string => text.normalize('NFKD').replace(/[\p{M}\p{Cf}]/gu, '').trim().toLowerCase();
 
 /** A list of actions, opened by a button with `rotorMenuTrigger`. */
 @Directive({
@@ -31,9 +28,10 @@ export class RotorMenu {
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private search = '';
   private searchedAt = 0;
+  private stopFollowing = (): void => {};
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.follow(false));
+    inject(DestroyRef).onDestroy(() => this.stopFollowing());
   }
 
   /** Closes the menu and moves focus back to its button. */
@@ -61,8 +59,10 @@ export class RotorMenu {
     }
     this.search = '';
     this.element.scrollTop = 0;
-    this.place();
-    this.follow(true);
+    const update = (): void => place(this.element, trigger.element, { beside: !!trigger.parent, end: this.placement() === 'end' });
+    update();
+    this.stopFollowing();
+    this.stopFollowing = followPage(this.element, update);
     const target = focus === 'menu' ? this.element : this.items().at(focus === 'first' ? 0 : -1);
     (target ?? this.element).focus({ preventScroll: focus === 'menu' });
   }
@@ -74,7 +74,7 @@ export class RotorMenu {
 
   protected onToggle(event: Event): void {
     if ((event as ToggleEvent).newState !== 'closed') return;
-    this.follow(false);
+    this.stopFollowing();
     this.openedBy.set(null);
   }
 
@@ -112,46 +112,6 @@ export class RotorMenu {
   private items(): HTMLElement[] {
     return [...this.element.querySelectorAll<HTMLElement>('[role^=menuitem]')].filter((item) => item.closest('[role=menu]') === this.element);
   }
-
-  private follow(on: boolean): void {
-    if (typeof window === 'undefined') return;
-    const change = on ? window.addEventListener : window.removeEventListener;
-    change('scroll', this.place, { capture: true, passive: true } as AddEventListenerOptions);
-    change('resize', this.place);
-  }
-
-  private readonly place = (event?: Event): void => {
-    const trigger = this.openedBy();
-    const menu = this.element;
-    if (!trigger || (event?.target instanceof Node && event.target !== document && menu.contains(event.target))) return;
-    Object.assign(menu.style, { position: 'fixed', inset: 'auto', margin: '0', left: '0px', top: '0px' });
-
-    const { clientWidth: pageWidth, clientHeight: pageHeight } = document.documentElement;
-    const button = trigger.element.getBoundingClientRect();
-    const { width } = menu.getBoundingClientRect();
-    const height = menu.scrollHeight + menu.offsetHeight - menu.clientHeight;
-    const rtl = this.isRtl();
-    let left: number, top: number, room: number;
-
-    if (trigger.parent) {
-      const roomLeft = button.left - EDGE;
-      const roomRight = pageWidth - EDGE - button.right;
-      let toRight = !rtl;
-      if (width > (toRight ? roomRight : roomLeft)) toRight = roomRight > roomLeft;
-      left = toRight ? button.right : button.left - width;
-      room = pageHeight - 2 * EDGE;
-      top = Math.max(EDGE, Math.min(button.top - GAP, pageHeight - EDGE - height));
-    } else {
-      const below = pageHeight - EDGE - button.bottom - GAP;
-      const above = button.top - GAP - EDGE;
-      const up = height > below && above > below;
-      room = Math.max(up ? above : below, 0);
-      top = up ? button.top - GAP - Math.min(height, room) : button.bottom + GAP;
-      left = (this.placement() === 'end') !== rtl ? button.right - width : button.left;
-    }
-    left = Math.max(EDGE, Math.min(left, pageWidth - EDGE - width));
-    Object.assign(menu.style, { left: `${left}px`, top: `${top}px`, maxHeight: `${room}px`, overflowY: height > room ? 'auto' : 'hidden' });
-  };
 }
 
 /** Opens a menu. Add it to a `rotorMenuItem` button to open a submenu. */

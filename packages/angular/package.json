@@ -1,7 +1,7 @@
 {
   "name": "@rotorui/angular",
   "version": "0.1.0-beta.2",
-  "description": "Angular menus, dialogs and form inputs for right-to-left and left-to-right pages.",
+  "description": "Angular menus, dialogs, selects, tabs and form inputs for right-to-left and left-to-right pages.",
   "keywords": [
     "angular",
     "rtl",
@@ -12,6 +12,9 @@
     "input",
     "menu",
     "dialog",
+    "select",
+    "combobox",
+    "tabs",
     "forms"
   ],
   "license": "MIT",

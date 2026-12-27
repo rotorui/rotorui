@@ -1,7 +1,7 @@
 # @rotorui/angular
 
-Angular menus, dialogs and form inputs that work equally well in right-to-left and left-to-right
-pages. Needs Angular 22. [Demo](https://rotorui.github.io/rotorui/angular/)
+Angular menus, dialogs, selects, tabs and form inputs that work equally well in right-to-left and
+left-to-right pages. Needs Angular 22. [Demo](https://rotorui.github.io/rotorui/angular/)
 
 ```sh
 npm install @rotorui/angular@beta
@@ -75,8 +75,48 @@ Import `RotorDialog` and `RotorDialogTrigger`.
 - The first heading names the dialog for screen readers. Without a heading, add an `aria-label`.
 - `[dismissible]="false"` ignores Escape and clicks outside.
 
+## Select
+
+Import `RotorSelect`. It turns a text input into a select with search.
+
+```html
+<div class="r-field">
+  <label class="r-label" for="city">City</label>
+  <input class="r-input" id="city" [rotorSelect]="cities" [formControl]="city" emptyText="No results">
+</div>
+```
+
+```ts
+cities: RotorOption<string>[] = [{ value: 'ruh', label: 'الرياض' }, { value: 'ahb', label: 'أبها' }];
+city = new FormControl<string | null>('ruh');
+```
+
+- The control holds the `value` of the chosen option, or `null` if the field is cleared.
+- `ابها` finds `أبها`, `رياض` finds `الرياض`, and Persian and Urdu letters match Arabic ones.
+- Text that matches nothing goes back to the last choice when the reader leaves the field.
+- Values are compared with `Object.is`, so use ids rather than new objects.
+- All matches are added to the page. For thousands of options, search on your server instead.
+- For a short list, prefer the browser's own `<select class="r-input">`, which suits phones better.
+
+## Tabs
+
+Import `RotorTabs`, `RotorTabList`, `RotorTab` and `RotorTabPanel`.
+
+```html
+<div rotorTabs [(selected)]="tab">
+  <div rotorTabList class="r-tabs" aria-label="Account">
+    <button rotorTab="profile">Profile</button>
+    <button rotorTab="bills">Bills</button>
+  </div>
+  <div rotorTabPanel="profile">…</div>
+  <div rotorTabPanel="bills">…</div>
+</div>
+```
+
+`selected` is optional. Without it, the first tab is open.
+
 The `r-` classes come from [`rotorcss`](https://www.npmjs.com/package/rotorcss). They are optional:
-the directives work with your own styles. Menus and dialogs need Chrome or Edge 114, Firefox 125,
+the directives work with your own styles. In a select list, the highlighted option has `data-active`. Menus, dialogs and selects need Chrome or Edge 114, Firefox 125,
 or Safari 17, or later.
 
 MIT licensed.

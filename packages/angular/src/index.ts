@@ -14,6 +14,8 @@ import {
 
 export { RotorDialog, RotorDialogTrigger } from './dialog.js';
 export { RotorMenu, RotorMenuItem, RotorMenuTrigger } from './menu.js';
+export { type RotorOption, RotorSelect } from './select.js';
+export { RotorTab, RotorTabList, RotorTabPanel, RotorTabs } from './tabs.js';
 
 /**
  * Makes a text input safe for phone, email, IBAN, amount or one-time-code values in any

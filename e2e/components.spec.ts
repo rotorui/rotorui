@@ -90,6 +90,161 @@ for (const dir of ['ltr', 'rtl']) {
   });
 }
 
+for (const dir of ['ltr', 'rtl']) {
+  test(`tabs in ${dir}`, async ({ page }) => {
+    await load(page, dir);
+    const [forward, back] = dir === 'rtl' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft'];
+    const open = async (name: string) => {
+      await expect(page.getByRole('tabpanel', { name, exact: true })).toHaveText(`Panel ${name}`);
+      await expect(page.locator('[role=tabpanel]:visible')).toHaveCount(1);
+      await expect(page.locator('[role=tab][aria-selected=true][tabindex="0"]')).toHaveText(name);
+      await expect(page.locator('[role=tab][tabindex="0"]')).toHaveCount(1);
+    };
+    await open('one');
+    await page.getByRole('tab', { name: 'one' }).focus();
+    for (const [key, name] of [[forward, 'two words'], [forward, 'three'], [forward, 'one'], [back, 'three'], ['Home', 'one'], ['End', 'three'], [back, 'two words']]) {
+      await page.keyboard.press(key!);
+      await expect(page.getByRole('tab', { name: name! })).toBeFocused();
+      await open(name!);
+    }
+    expect(await page.evaluate(() => (window as any).app.tab())).toBe('two words');
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('tabpanel')).toBeFocused();
+    await page.evaluate(() => (window as any).app.tab.set('three'));
+    await open('three');
+    await page.evaluate(() => (window as any).app.tabs.set(['one', 'two words']));
+    await open('one');
+    await page.getByRole('tab', { name: 'two words' }).click();
+    await open('two words');
+  });
+
+  test(`select list lines up with its field in ${dir}`, async ({ page }) => {
+    await load(page, dir, 'body{padding:20px 300px 900px}');
+    await page.locator('#city').click();
+    const list = page.locator('rotor-options:popover-open');
+    const edges = async () => [await box(page, '#city'), await box(page, 'rotor-options:popover-open')] as const;
+    let [field, panel] = await edges();
+    near(panel.left, field.left);
+    near(panel.right, field.right);
+    near(panel.top, field.bottom + 4);
+    expect(panel.height).toBeLessThanOrEqual(321);
+    // The list keeps the highlighted option in view and stays on its side when it gets shorter.
+    for (let press = 0; press < 12; press++) await page.keyboard.press('ArrowDown');
+    const active = await box(page, 'rotor-options [data-active]');
+    expect(active.bottom).toBeLessThanOrEqual(panel.bottom + 1);
+    await page.setViewportSize({ width: 800, height: Math.round(field.bottom + 60) });
+    await expect.poll(async () => { [field, panel] = await edges(); return Math.abs(panel.bottom - field.top + 4); }).toBeLessThan(1);
+    await page.keyboard.insertText('jed');
+    await expect(list.getByRole('option')).toHaveCount(1);
+    [field, panel] = await edges();
+    near(panel.bottom, field.top - 4);
+  });
+}
+
+test('select keyboard and search', async ({ page }) => {
+  await load(page, 'rtl');
+  const field = page.getByRole('combobox', { name: 'City' });
+  const options = page.locator('rotor-options:popover-open [role=option]');
+  const value = () => page.evaluate(() => (window as any).app.city.value);
+  const search = async (text: string) => {
+    await field.fill(text);
+    await expect(field).toHaveAttribute('aria-expanded', 'true');
+  };
+  await expect(field).toHaveValue('Dammam');
+  await field.focus();
+  await expect(options).toHaveCount(0);
+  await page.keyboard.press('ArrowDown');
+  await expect(options).toHaveCount(20);
+  await expect(page.getByRole('listbox', { name: 'City' })).toBeVisible();
+  const activeText = () => field.evaluate((node) => document.getElementById(node.getAttribute('aria-activedescendant')!)?.textContent);
+  await expect.poll(activeText).toBe('Dammam');
+  await expect(page.locator('[aria-selected=true][role=option]')).toHaveText('Dammam');
+  // Passes over the disabled option.
+  await page.keyboard.press('ArrowDown');
+  await expect.poll(activeText).toBe('الرياض');
+  await page.keyboard.press('Enter');
+  await expect(options).toHaveCount(0);
+  await expect(field).toHaveValue('الرياض');
+  expect(await value()).toBe(4);
+
+  // Different spellings and keyboards find the same place.
+  for (const [text, label] of [['ابها', 'أبها'], ['رياض', 'الرياض'], ['مكه', 'مكة المكرمة'], ['مکہ', 'مكة المكرمة'], ['كراتشي'.slice(0, 3), 'کراچی'], ['zone 5', 'Zone ٥'], ['DAM', 'Dammam']]) {
+    await search(text!);
+    await expect.poll(activeText).toBe(label);
+  }
+  await search('da');
+  await expect(options).toHaveText(['Dammam', 'Jeddah']);
+
+  await search('xyz');
+  await expect(page.locator('rotor-options:popover-open [role=status]')).toHaveText('No results');
+  await page.keyboard.press('Enter');
+  await expect(field).toHaveValue('xyz');
+  await page.keyboard.press('Escape');
+  await expect(field).toHaveValue('الرياض');
+  await expect(options).toHaveCount(0);
+
+  await field.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(options).toHaveCount(20);
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('tab', { name: 'one' })).toBeFocused();
+  await search('xyz');
+  await page.keyboard.press('Tab');
+  await expect(field).toHaveValue('الرياض');
+  expect(await page.evaluate(() => (window as any).app.city.touched)).toBe(true);
+  await search('dammam');
+  await page.keyboard.press('Tab');
+  await expect(field).toHaveValue('Dammam');
+  expect(await value()).toBe(2);
+  await search('off');
+  await page.keyboard.press('Tab');
+  expect(await value()).toBe(2);
+  await search('');
+  await expect(options).toHaveCount(20);
+  await page.keyboard.press('Tab');
+  await expect(field).toHaveValue('');
+  expect(await value()).toBeNull();
+
+  // Enter submits the form only when the list is closed.
+  expect(await events(page)).toEqual([]);
+  await field.focus();
+  await page.keyboard.press('Enter');
+  await expect.poll(() => events(page)).toEqual(['submit']);
+});
+
+test('select mouse and form control', async ({ page }) => {
+  await load(page, 'rtl');
+  const field = page.locator('#city');
+  const options = page.locator('rotor-options:popover-open [role=option]');
+  await field.click();
+  await options.filter({ hasText: 'Off' }).click({ force: true });
+  await expect(options).toHaveCount(20);
+  await options.filter({ hasText: 'Jeddah' }).click();
+  await expect(options).toHaveCount(0);
+  await expect(field).toBeFocused();
+  await expect(field).toHaveValue('Jeddah');
+  await field.click();
+  await page.mouse.click(5, 5);
+  await expect(options).toHaveCount(0);
+  await page.evaluate(() => (window as any).app.city.setValue(5));
+  await expect(field).toHaveValue('أبها');
+  await page.evaluate(() => (window as any).app.cities.update((all: any[]) => all.map((city) => ({ ...city, label: `${city.label}!` }))));
+  await expect(field).toHaveValue('أبها!');
+  await page.evaluate(() => (window as any).app.city.disable());
+  await expect(field).toBeDisabled();
+
+  // Escape in a dialog closes only the list.
+  await page.locator('#open').click();
+  await page.locator('#inner-select').click();
+  await expect(options).toHaveCount(20);
+  await page.keyboard.press('Escape');
+  await expect(options).toHaveCount(0);
+  await expect(page.locator('#dialog')).toBeVisible();
+  await page.locator('#inner-select').click();
+  await options.first().click();
+  await expect(page.locator('#inner-select')).toHaveValue('Jeddah!');
+});
+
 test('buttons do not submit the form around them', async ({ page }) => {
   await load(page, 'ltr');
   expect(await page.locator('#trigger, #open, #edit').evaluateAll((nodes) => nodes.map((node) => (node as HTMLButtonElement).type))).toEqual(['button', 'button', 'button']);
@@ -271,7 +426,25 @@ for (const lang of ['ar', 'ur', 'en']) {
       await check();
       await page.locator('dialog .r-btn-danger').click();
       await expect(page.locator('.visit')).toHaveCount(2);
-      await expect(page.locator('[role=status]')).not.toBeEmpty();
+      await expect(page.locator('main > [role=status]')).not.toBeEmpty();
+
+      await page.getByRole('tab').nth(1).click();
+      await check();
+      await page.locator('form .r-btn-primary').click();
+      await expect(page.locator('#city')).toBeFocused();
+      await expect(page.locator('#city-error')).not.toBeEmpty();
+      await page.keyboard.press('ArrowDown');
+      await expect(page.locator('rotor-options [role=option]')).toHaveCount(15);
+      await check();
+      await page.keyboard.insertText('zzz');
+      await expect(page.locator('rotor-options [role=status]')).not.toBeEmpty();
+      await check();
+      await page.keyboard.press('Escape');
+      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('Enter');
+      await page.locator('form .r-btn-primary').click();
+      await expect(page.locator('#city-error')).toBeEmpty();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
       expect(errors).toEqual([]);
     });
   }

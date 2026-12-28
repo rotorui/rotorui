@@ -1,6 +1,6 @@
 # Inputs package: v0.1 spec
 
-Packages: `@rotorui/inputs` and `@rotorui/angular`. Status: 0.1.0-beta.2 on npm.
+Packages: `@rotorui/inputs` and `@rotorui/angular`. Status: 0.1.0-beta.3 on npm.
 
 ## Problem
 

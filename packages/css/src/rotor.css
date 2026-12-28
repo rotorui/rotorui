@@ -257,7 +257,7 @@
   .r-date > button { flex: none; inline-size: var(--r-control); padding: 0; }
   .r-date > button:empty::before { content: ""; inline-size: 1.25rem; block-size: 1.25rem; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='2.5' y='4' width='15' height='13.5' rx='2'/%3E%3Cpath d='M2.5 8.5h15M6.5 2v3.5M13.5 2v3.5'/%3E%3C/svg%3E") center / contain no-repeat; }
 
-  .r-calendar { --r-day: min(2.75rem, (100vw - 2.25rem) / 7); margin: 0; padding: var(--r-space-2); border: 1px solid var(--r-line); border-radius: var(--r-radius); background: var(--r-panel); box-shadow: 0 .5rem 1.5rem #0003; color: var(--r-ink); font-size: 1rem; font-weight: 400; line-height: var(--r-leading-ui); }
+  .r-calendar { --r-day: min(2.75rem, (100vw - 2.25rem) / 7); inline-size: calc(var(--r-day) * 7 + 2 * var(--r-space-2) + 2px); margin: 0; padding: var(--r-space-2); border: 1px solid var(--r-line); border-radius: var(--r-radius); background: var(--r-panel); box-shadow: 0 .5rem 1.5rem #0003; color: var(--r-ink); font-size: 1rem; font-weight: 400; line-height: var(--r-leading-ui); }
   .r-calendar :is(button, select) { min-block-size: 2.5rem; border: 0; border-radius: calc(var(--r-radius) - .125rem); background: none; cursor: pointer; }
   .r-calendar :is(button, select):hover { background: color-mix(in oklab, var(--r-panel), var(--r-ink) 8%); }
   .r-calendar :is(button, select):focus-visible { outline-offset: -3px; }

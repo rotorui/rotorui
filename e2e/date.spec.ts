@@ -262,3 +262,22 @@ test('language, form control and disabled state', async ({ page }) => {
   await page.locator('#open').click();
   await expect(page.locator(panel)).toHaveCount(0);
 });
+
+for (const dir of ['ltr', 'rtl']) {
+  test(`calendar stays on a small screen with a wide font in ${dir}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await load(page, dir);
+    await page.addStyleTag({ content: 'body{padding:40px 16px 600px}.r-calendar-note{letter-spacing:8px}' });
+    await set(page, { both: true });
+    await page.locator('#open').click();
+    for (const kind of ['Hijri', 'Gregorian']) {
+      await page.getByRole('button', { name: kind }).click();
+      await expect(page.getByRole('button', { name: kind })).toHaveAttribute('aria-pressed', 'true');
+      const [calendar, days] = [await box(page, panel), await box(page, `${panel} table`)];
+      expect(calendar.left).toBeGreaterThanOrEqual(7.5);
+      expect(calendar.right).toBeLessThanOrEqual(312.5);
+      near(days.left - calendar.left, calendar.right - days.right);
+      for (const part of ['.r-calendar-bar', '.r-calendar-kinds', '.r-calendar-note']) near((await box(page, part)).width, days.width);
+    }
+  });
+}

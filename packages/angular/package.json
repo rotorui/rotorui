@@ -1,6 +1,6 @@
 {
   "name": "@rotorui/angular",
-  "version": "0.1.0-beta.2",
+  "version": "0.1.0-beta.3",
   "description": "Angular menus, dialogs, selects, tabs and form inputs for right-to-left and left-to-right pages.",
   "keywords": [
     "angular",
@@ -35,7 +35,7 @@
     "tag": "beta"
   },
   "dependencies": {
-    "@rotorui/inputs": "0.1.0-beta.2",
+    "@rotorui/inputs": "0.1.0-beta.3",
     "tslib": "^2.8.0"
   },
   "peerDependencies": {

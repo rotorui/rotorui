@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0-beta.3 (2026-12-28)
 
 - `@rotorui/angular`: select with search, and tabs. Typing in a menu also matches letters that
   Arabic, Persian and Urdu keyboards type differently.

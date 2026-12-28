@@ -10,7 +10,7 @@ reads the same in both directions, and so should your interface.
 | Package | What it does |
 |---|---|
 | [`@rotorui/inputs`](packages/inputs) | Phone, email, IBAN, amount and one-time-code inputs for any framework |
-| [`@rotorui/angular`](packages/angular) | Angular directives for the same inputs, menus and dialogs, and, from the next beta, selects and tabs ([demo](https://rotorui.github.io/rotorui/angular/)) |
+| [`@rotorui/angular`](packages/angular) | Angular directives for the same inputs, and for menus, dialogs, selects and tabs ([demo](https://rotorui.github.io/rotorui/angular/)) |
 | [`rotorcss`](packages/css) | Small CSS framework for both directions ([demo](https://rotorui.github.io/rotorui/css/)) |
 
 ## Install

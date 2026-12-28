@@ -18,17 +18,17 @@ Updated 28 December 2026.
 - Angular select with search, and tabs, in the same demo. Not on npm yet.
 - Manual phone test of the three demo pages with beta.2, 27 December 2026: no problems reported. The phone
   and browser were not recorded.
+- Manual phone test of the select with the on-screen keyboard, 28 December 2026: Chrome on a Xiaomi Redmi
+  Note, no problems reported.
 
 ## Not checked yet
 
 - How RotorCSS looks in a Nastaliq font. The test computer has none installed.
-- Real Safari on iPhone and Mac, unless the phone test used it. WebKit in the tests is close to Safari,
-  not identical.
+- Real Safari on iPhone and Mac. WebKit in the tests is close to Safari, not identical.
 - A real clipboard paste. A real drop, which Maskito handles in the same code, is tested.
 - Native review of the Arabic and Urdu demo text.
 - Angular server-side rendering in a full app. A one-off check rendered every directive without errors.
 - Menus, dialogs, selects and tabs with a real screen reader.
-- The select on a real phone, where the keyboard covers half of the screen.
 
 ## Next
 

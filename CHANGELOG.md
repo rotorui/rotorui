@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `@rotorui/angular`: date picker for Gregorian and Hijri (Umm al-Qura) dates.
+- `rotorcss`: styles for it, `r-date` and `r-calendar`.
+
 ## 0.1.0-beta.3 (2026-12-28)
 
 - `@rotorui/angular`: select with search, and tabs. Typing in a menu also matches letters that

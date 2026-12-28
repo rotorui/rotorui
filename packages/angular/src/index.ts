@@ -12,6 +12,8 @@ import {
   type FieldOptions, type FieldType, type InputField,
 } from '@rotorui/inputs';
 
+export { type RotorCalendar } from './calendar.js';
+export { RotorDate, type RotorDateLabels, RotorDateTrigger } from './date.js';
 export { RotorDialog, RotorDialogTrigger } from './dialog.js';
 export { RotorMenu, RotorMenuItem, RotorMenuTrigger } from './menu.js';
 export { type RotorOption, RotorSelect } from './select.js';

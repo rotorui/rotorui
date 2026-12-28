@@ -1,6 +1,6 @@
 # @rotorui/angular
 
-Angular menus, dialogs, selects, tabs and form inputs that work equally well in right-to-left and
+Angular menus, dialogs, selects, tabs, a Hijri and Gregorian date picker, and form inputs that work equally well in right-to-left and
 left-to-right pages. Needs Angular 22. [Demo](https://rotorui.github.io/rotorui/angular/)
 
 ```sh
@@ -98,6 +98,38 @@ city = new FormControl<string | null>('ruh');
 - All matches are added to the page. For thousands of options, search on your server instead.
 - For a short list, prefer the browser's own `<select class="r-input">`, which suits phones better.
 
+## Date
+
+Import `RotorDate` and `RotorDateTrigger`. The reader types a date or picks it from a calendar.
+
+```html
+<div class="r-field">
+  <label class="r-label" for="visit">Date of visit</label>
+  <div class="r-date">
+    <input class="r-input" id="visit" #visit="rotorDate" rotorDate bothCalendars locale="ar-SA" [formControl]="date">
+    <button class="r-btn" [rotorDateTrigger]="visit"></button>
+  </div>
+  <p class="r-hint">مثال: {{ visit.example() }}</p>
+</div>
+```
+
+```ts
+date = new FormControl<string | null>('2026-12-28');
+```
+
+- The control always holds a Gregorian `YYYY-MM-DD` string or `null`. Convert `Date` objects first.
+- Hijri dates follow the Umm al-Qura calendar, from 1300 to 1600 AH.
+- `[(calendar)]` is `gregorian` (default) or `hijri`. `bothCalendars` accepts both, tells them apart by the
+  year, and adds a switch.
+- `min` and `max` take `YYYY-MM-DD`. `[unavailable]` takes a function that returns `true` for days that
+  cannot be chosen.
+- The `rotorDate` error has a `reason`: `format`, `min`, `max` or `unavailable`.
+- `locale` sets the names, first weekday and order of day and month. Without it, the nearest `lang`
+  attribute is used when the page loads and when the calendar opens. Plain `en` means month first; use
+  `en-GB` for day first.
+- Digits can be typed in any form and are shown as 0-9. Use `ar-u-nu-arab` to show `٢٨/١٢/٢٠٢٦`.
+- The buttons are named in Arabic, Urdu and English. Use `[labels]` for other languages.
+
 ## Tabs
 
 Import `RotorTabs`, `RotorTabList`, `RotorTab` and `RotorTabPanel`.
@@ -116,7 +148,7 @@ Import `RotorTabs`, `RotorTabList`, `RotorTab` and `RotorTabPanel`.
 `selected` is optional. Without it, the first tab is open.
 
 The `r-` classes come from [`rotorcss`](https://www.npmjs.com/package/rotorcss). They are optional:
-the directives work with your own styles. In a select list, the highlighted option has `data-active`. Menus, dialogs and selects need Chrome or Edge 114, Firefox 125,
+the directives work with your own styles. In a select list, the highlighted option has `data-active`. In a calendar with both, `data-other` holds the day in the other one. Menus, dialogs, selects and dates need Chrome or Edge 114, Firefox 125,
 or Safari 17, or later.
 
 MIT licensed.

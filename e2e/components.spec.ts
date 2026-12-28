@@ -445,6 +445,26 @@ for (const lang of ['ar', 'ur', 'en']) {
       await page.keyboard.press('Enter');
       await page.locator('form .r-btn-primary').click();
       await expect(page.locator('#city-error')).toBeEmpty();
+
+      await expect(page.locator('#date')).toBeFocused();
+      await expect(page.locator('#date-error')).not.toBeEmpty();
+      await page.locator('.r-date > button').click();
+      const calendar = page.locator('rotor-calendar:popover-open');
+      await expect(calendar).toBeVisible();
+      for (const kind of [1, 0]) {
+        await calendar.locator('.r-calendar-kinds > button').nth(kind).click();
+        await check();
+        const [left, right] = await calendar.evaluate((node) => [node.getBoundingClientRect().left, node.getBoundingClientRect().right]);
+        expect(left).toBeGreaterThanOrEqual(7.5);
+        expect(right).toBeLessThanOrEqual(312.5);
+        expect(await calendar.locator('button, select, th').evaluateAll((nodes) => nodes.filter((node) => node.scrollWidth > node.clientWidth + 1).map((node) => node.textContent))).toEqual([]);
+        expect(await calendar.locator('td > button').evaluateAll((nodes) => nodes.filter((node) => node.getBoundingClientRect().width < 38 || node.getBoundingClientRect().height < 39.9).length)).toBe(0);
+      }
+      await calendar.locator('.r-calendar-bar > button').last().click();
+      await calendar.locator('td > button:not([aria-disabled])').last().click();
+      await page.locator('form .r-btn-primary').click();
+      await expect(page.locator('#date-error')).toBeEmpty();
+      await expect(page.locator('main > .r-card + [role=status], main > [role=status]').first()).not.toBeEmpty();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
       expect(errors).toEqual([]);
     });

@@ -29,7 +29,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "vitest run --root packages/inputs",
+    "test": "vitest run --root packages",
     "test:browser": "playwright test",
     "demo": "node scripts/serve.mjs demo",
     "typecheck": "tsc -p packages/inputs --noEmit"

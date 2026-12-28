@@ -252,6 +252,33 @@
   .r-options [aria-disabled=true] { opacity: .55; cursor: not-allowed; }
   .r-options [role=status] > p { padding: var(--r-space-2) var(--r-space-3); color: var(--r-soft); }
 
+  .r-date { display: flex; gap: var(--r-space-1); }
+  .r-date > .r-input { flex: 1; font-variant-numeric: tabular-nums; }
+  .r-date > button { flex: none; inline-size: var(--r-control); padding: 0; }
+  .r-date > button:empty::before { content: ""; inline-size: 1.25rem; block-size: 1.25rem; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='2.5' y='4' width='15' height='13.5' rx='2'/%3E%3Cpath d='M2.5 8.5h15M6.5 2v3.5M13.5 2v3.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+  .r-calendar { --r-day: min(2.75rem, (100vw - 2.25rem) / 7); margin: 0; padding: var(--r-space-2); border: 1px solid var(--r-line); border-radius: var(--r-radius); background: var(--r-panel); box-shadow: 0 .5rem 1.5rem #0003; color: var(--r-ink); font-size: 1rem; font-weight: 400; line-height: var(--r-leading-ui); }
+  .r-calendar :is(button, select) { min-block-size: 2.5rem; border: 0; border-radius: calc(var(--r-radius) - .125rem); background: none; cursor: pointer; }
+  .r-calendar :is(button, select):hover { background: color-mix(in oklab, var(--r-panel), var(--r-ink) 8%); }
+  .r-calendar :is(button, select):focus-visible { outline-offset: -3px; }
+  .r-calendar option { background: var(--r-panel); color: var(--r-ink); }
+  .r-calendar [aria-disabled=true] { opacity: .55; cursor: not-allowed; }
+  .r-calendar-bar { display: flex; align-items: center; }
+  .r-calendar-bar > button { flex: none; inline-size: var(--r-day); padding: 0; font-size: 1.5rem; line-height: 1; }
+  .r-calendar-bar > select { flex: 1 1 auto; min-inline-size: 0; font-weight: 600; text-align: center; }
+  .r-calendar-kinds { display: flex; gap: var(--r-space-1); padding-block: var(--r-space-1); }
+  .r-calendar-kinds > button { flex: 1; min-block-size: 2.25rem; border: 1px solid var(--r-line); }
+  .r-calendar :is([aria-pressed=true], [aria-selected=true] > button) { background: var(--r-accent); color: var(--r-on-accent); font-weight: 600; }
+  .r-calendar table { inline-size: calc(var(--r-day) * 7); border-collapse: collapse; table-layout: fixed; }
+  .r-calendar :is(th, td) { padding: 0; text-align: center; }
+  .r-calendar th { block-size: 2rem; color: var(--r-soft); font-size: .75rem; font-weight: 600; }
+  .r-calendar td { block-size: 2.5rem; }
+  .r-calendar td > button { display: grid; align-content: center; justify-items: center; inline-size: 100%; block-size: 2.5rem; padding: 0; line-height: 1.15; }
+  .r-calendar [data-other]::after { content: attr(data-other); font-size: .7rem; font-weight: 400; }
+  .r-calendar [aria-current=date] > span { text-decoration: underline 2px; text-underline-offset: .2em; }
+  .r-calendar td > [aria-disabled=true] > span { text-decoration: line-through; }
+  .r-calendar-note { padding-block-start: var(--r-space-1); color: var(--r-soft); font-size: var(--r-text-s); text-align: center; }
+
   .r-tabs { display: flex; gap: var(--r-space-1); overflow-x: auto; border-block-end: 1px solid var(--r-rule); }
   .r-tabs > button { flex: none; min-block-size: var(--r-control); padding: var(--r-space-1) var(--r-space-4); border: 0; border-block-end: 3px solid transparent; background: none; color: var(--r-soft); font-weight: 600; line-height: var(--r-leading-ui); cursor: pointer; }
   .r-tabs > button:hover { color: var(--r-ink); }

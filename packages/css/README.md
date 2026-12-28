@@ -38,7 +38,7 @@ Or link `node_modules/rotorcss/dist/rotor.min.css` from your page.
 | Messages | `r-alert`, `r-badge` with `r-tone-info`, `r-tone-success`, `r-tone-warning` or `r-tone-danger` |
 | Tables | `r-table`, `r-num` for number cells, `r-scroll` around wide tables |
 | Navigation | `r-nav` with `r-nav-column`, `r-crumbs`. Mark the current page with `aria-current="page"` |
-| Interactive parts | `r-menu`, `r-dialog`, `r-tabs`, `r-options` (select list). [`@rotorui/angular`](https://www.npmjs.com/package/@rotorui/angular) makes them work |
+| Interactive parts | `r-menu`, `r-dialog`, `r-tabs`, `r-options` (select list), `r-date` (field with a calendar button), `r-calendar`. [`@rotorui/angular`](https://www.npmjs.com/package/@rotorui/angular) makes them work |
 | Text | `r-start`, `r-center`, `r-end`, `r-soft`, `r-small`, `r-large` |
 | Direction | `r-ltr` for phone numbers and codes, `r-flip` for arrows |
 | Accessibility | `r-sr-only` |

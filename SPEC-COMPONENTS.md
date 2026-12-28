@@ -1,7 +1,7 @@
 # Interactive components: first spec
 
 Package: `@rotorui/angular`. Styles: `rotorcss`. Status: menu, dialog, select and tabs in
-0.1.0-beta.3 on npm.
+0.1.0-beta.3 on npm; date picker built, not on npm yet.
 
 ## Problem
 
@@ -17,8 +17,9 @@ keys for submenus point the wrong way, and typing Arabic letters does not find a
 | Dialog | Modal. Keeps focus inside, stops the page scrolling, returns a result. |
 | Select | A text field with a searchable list. Works with Angular forms. |
 | Tabs | One open panel. Arrow keys follow the direction of the line. |
+| Date | A text field with a calendar, Gregorian or Hijri (Umm al-Qura), or both with a switch. |
 
-Not included: choosing several options, loading options while typing, vertical tabs, checkable menu items, opening on hover, animation, React.
+Not included: choosing several options, loading options while typing, vertical tabs, date ranges, times, other calendars such as the Persian one, checkable menu items, opening on hover, animation, React.
 
 ## Rules
 
@@ -33,6 +34,21 @@ Not included: choosing several options, loading options while typing, vertical t
 7. The select goes on the page's own input, so its label, hint and error stay plain HTML. Short lists
    are better served by the browser's `<select>`.
 8. The directives work without RotorCSS, but a select needs a style for `[data-active]`.
+
+### Dates
+
+9. The form value is always a Gregorian `YYYY-MM-DD` string or `null`, whichever calendar is shown. A
+   `Date` would carry a time zone, which can move the day.
+10. Hijri dates are Umm al-Qura, from the browser's own calendar data, so there is no table to
+    download. It covers 1300 to 1600 AH; other Hijri years are refused.
+11. A button opens the calendar. Tapping the field only opens the keyboard, for typing.
+12. Typing accepts any digits, common separators, or eight digits without separators, because number
+    keyboards on phones may have no slash. The day and month follow the order of the `locale`.
+13. With both calendars, the year says which one was typed: 1300 to 1600 is Hijri.
+14. The field reads left to right but lines up with the page. Digits are 0-9 unless the locale asks for
+    others, as in `ar-u-nu-arab`.
+15. The calendar follows the direction of the page: the left arrow key is the next day in Arabic. It keeps
+    six rows, so it does not change size between months.
 
 ## Done means
 

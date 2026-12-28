@@ -1,7 +1,7 @@
 {
   "name": "@rotorui/angular",
   "version": "0.1.0-beta.3",
-  "description": "Angular menus, dialogs, selects, tabs and form inputs for right-to-left and left-to-right pages.",
+  "description": "Angular menus, dialogs, selects, tabs, Hijri and Gregorian dates, and form inputs for right-to-left and left-to-right pages.",
   "keywords": [
     "angular",
     "rtl",
@@ -15,6 +15,8 @@
     "select",
     "combobox",
     "tabs",
+    "datepicker",
+    "hijri",
     "forms"
   ],
   "license": "MIT",
